@@ -1,0 +1,150 @@
+- id: ai.ollama-models
+  version: 2
+  tier: developer
+  category: ai-models
+  disposition: ask
+
+  summary: "Local language model weights"
+
+  name: "Ollama model weights"
+  owner_app:
+    name: "Ollama"
+    bundle_id: com.electron.ollama
+
+  paths:
+    macos:
+      - "~/.ollama/models/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "The language model weights Ollama has pulled to run locally."
+    regenerates: true
+    regenerate_cost: "Redownloading a model can take a while and use a lot of bandwidth, depending on its size and your connection."
+    consequence: "You need to pull the model again before you can run it. A model you built yourself with `ollama create` from your own files, rather than pulled, cannot be pulled again."
+
+  preconditions:
+    - owner_app_not_running
+    - path_not_symlink
+
+  test_fixture: fixtures/ai.ollama-models/
+
+- id: ai.huggingface-hub-cache
+  version: 2
+  tier: developer
+  category: ai-models
+  disposition: ask
+
+  summary: "Downloaded models, datasets"
+
+  name: "Hugging Face model cache"
+  owner_app:
+    name: "Hugging Face"
+
+  paths:
+    macos:
+      - "~/.cache/huggingface/hub/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Models and datasets the Hugging Face libraries have downloaded and cached locally."
+    regenerates: true
+    regenerate_cost: "Redownloading can take a while depending on the model size and your connection."
+    consequence: "The next script or notebook that needs one of these models downloads it again."
+
+  preconditions:
+    - path_not_symlink
+
+  test_fixture: fixtures/ai.huggingface-hub-cache/
+
+- id: ai.torch-hub-cache
+  version: 1
+  tier: developer
+  category: ai-models
+  disposition: ask
+
+  summary: "Pretrained models, checkpoints"
+
+  name: "PyTorch Hub cache"
+  owner_app:
+    name: "PyTorch"
+
+  paths:
+    macos:
+      - "~/.cache/torch/hub/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Pretrained models and checkpoints PyTorch has downloaded through torch.hub."
+    regenerates: true
+    regenerate_cost: "Redownloading can take a while depending on the model size and your connection."
+    consequence: "The next script that loads one of these models downloads it again."
+
+  preconditions:
+    - path_not_symlink
+
+  test_fixture: fixtures/ai.torch-hub-cache/
+
+- id: ai.lmstudio-models
+  version: 1
+  tier: developer
+  category: ai-models
+  disposition: ask
+
+  summary: "Local language model weights"
+
+  name: "LM Studio models"
+  owner_app:
+    name: "LM Studio"
+    bundle_id: ai.elementlabs.lmstudio
+
+  paths:
+    macos:
+      - "~/.lmstudio/models/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "The language models LM Studio has downloaded so it can run them on this Mac."
+    regenerates: true
+    regenerate_cost: "Each model downloads again, often several gigabytes."
+    consequence: "You need to download a model again before you can load it. A model you added yourself, rather than downloaded in LM Studio, cannot be downloaded again."
+
+  preconditions:
+    - owner_app_not_running
+    - path_not_symlink
+
+  test_fixture: fixtures/ai.lmstudio-models/
+
+- id: ai.gpt4all-models
+  version: 1
+  tier: developer
+  category: ai-models
+  disposition: ask
+
+  summary: "Local language model weights"
+
+  name: "GPT4All models"
+  owner_app:
+    name: "GPT4All"
+    bundle_id: gpt4all
+
+  paths:
+    macos:
+      - "~/Library/Application Support/nomic.ai/GPT4All/*.gguf"
+    windows: []
+    linux: []
+
+  explain:
+    what: "The language model files GPT4All has downloaded so it can run them on this Mac, including any download it did not finish. Your saved chats sit in the same folder and are not included."
+    regenerates: true
+    regenerate_cost: "Each model downloads again, often several gigabytes."
+    consequence: "You need to download a model again before you can chat with it. A model file you added yourself cannot be downloaded again from GPT4All."
+
+  preconditions:
+    - owner_app_not_running
+    - path_not_symlink
+
+  test_fixture: fixtures/ai.gpt4all-models/

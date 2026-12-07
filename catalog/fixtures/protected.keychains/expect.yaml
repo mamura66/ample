@@ -1,0 +1,7 @@
+matches:
+  - "Library/Keychains"
+  - "Library/Keychains/login.keychain-db"
+does_not_match:
+  - path: "Library"
+  - path: "Library/Preferences"
+  - path: "Library/Preferences/com.apple.finder.plist"

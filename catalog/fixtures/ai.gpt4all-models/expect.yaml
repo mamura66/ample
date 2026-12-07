@@ -1,0 +1,9 @@
+matches:
+  - "Library/Application Support/nomic.ai/GPT4All/Llama-3.2-3B-Instruct-Q4_0.gguf"
+  - "Library/Application Support/nomic.ai/GPT4All/incomplete-Phi-3-mini-4k-instruct.Q4_0.gguf"
+does_not_match:
+  - path: "Library"
+  - path: "Library/Application Support"
+  - path: "Library/Application Support/nomic.ai"
+  - path: "Library/Application Support/nomic.ai/GPT4All"
+  - path: "Library/Application Support/nomic.ai/GPT4All/gpt4all-5f2c7a1e-3b6d-4a8e-9c1d-2e7f4b9a0c13.chat"

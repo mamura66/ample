@@ -1,0 +1,10 @@
+matches:
+  - "Pictures/Photos Library.photoslibrary"
+  - "Pictures/Photos Library.photoslibrary/database"
+  - "Pictures/Photos Library.photoslibrary/database/Photos.sqlite"
+does_not_match:
+  - path: "Pictures"
+  - path: "Pictures/iPhoto Library.photolibrary"
+    claimed_by: photos.iphoto-legacy-library
+  - path: "Pictures/iPhoto Library.photolibrary/Database"
+  - path: "Pictures/iPhoto Library.photolibrary/Database/Library.apdb"

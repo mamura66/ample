@@ -1,0 +1,171 @@
+- id: project.python-venv
+  version: 2
+  tier: developer
+  category: package-caches
+  disposition: ask
+
+  summary: "Python virtual environments"
+
+  name: "Python virtual environments"
+
+  paths:
+    macos:
+      - "**/.venv/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "A project's own copy of Python and the packages installed for it, made by a tool such as `python -m venv`, uv or Poetry."
+    regenerates: true
+    regenerate_cost: "Run `uv sync` or `poetry install` to download every package again."
+    consequence: "The project's Python commands stop working until you make the environment again. With pip, run `python -m venv .venv` then `pip install -r requirements.txt`. A package you installed by hand and never listed in a requirements file has to be installed again by hand. Your own code is untouched."
+
+  preconditions:
+    - path_not_symlink
+    - min_age_days: 90
+
+  exclude:
+    - "~/Library/**"
+    - "~/Applications/**"
+    - "/Applications/**"
+    - "/Library/**"
+    - "/System/**"
+    - "/opt/**"
+    - "/usr/**"
+    - "/private/**"
+    - "~/.*/**"
+    - "**/*.app/**"
+    - "/Users/Shared/**"
+
+  test_fixture: fixtures/project.python-venv/
+
+- id: project.cargo-target
+  version: 2
+  tier: developer
+  category: package-caches
+  disposition: ask
+
+  summary: "Rust build output"
+
+  name: "Rust build output"
+
+  paths:
+    macos:
+      - "**/target/debug/deps/**"
+      - "**/target/debug/build/**"
+      - "**/target/debug/incremental/**"
+      - "**/target/debug/.fingerprint/**"
+      - "**/target/release/deps/**"
+      - "**/target/release/build/**"
+      - "**/target/release/incremental/**"
+      - "**/target/release/.fingerprint/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Files Cargo keeps in `target/debug` and `target/release` to speed up the next build of a Rust project: compiled code, build script output and incremental build data. The program it built is kept."
+    regenerates: true
+    regenerate_cost: "Your next `cargo build` compiles everything again."
+    consequence: "The next build of this project starts from scratch. That takes a few minutes for a small project, longer for a large one. The program it built is kept. Your own code is untouched."
+
+  preconditions:
+    - path_not_symlink
+    - min_age_days: 90
+
+  exclude:
+    - "~/Library/**"
+    - "~/Applications/**"
+    - "/Applications/**"
+    - "/Library/**"
+    - "/System/**"
+    - "/opt/**"
+    - "/usr/**"
+    - "/private/**"
+    - "~/.*/**"
+    - "**/*.app/**"
+    - "/Users/Shared/**"
+
+  test_fixture: fixtures/project.cargo-target/
+
+- id: project.swiftpm-build
+  version: 2
+  tier: developer
+  category: package-caches
+  disposition: ask
+
+  summary: "Swift build output"
+
+  name: "Swift package build output"
+
+  paths:
+    macos:
+      - "**/.build/arm64-apple-macosx/**"
+      - "**/.build/x86_64-apple-macosx/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Compiled files `swift build` writes inside a Swift package's `.build` folder."
+    regenerates: true
+    regenerate_cost: "Run `swift build` to compile the package and its dependencies again. Downloaded dependencies are kept, so nothing is fetched."
+    consequence: "The next build of this package starts from scratch. A program you run straight from this folder stops working until you build it again. Your own code is untouched."
+
+  preconditions:
+    - path_not_symlink
+    - min_age_days: 90
+
+  exclude:
+    - "~/Library/**"
+    - "~/Applications/**"
+    - "/Applications/**"
+    - "/Library/**"
+    - "/System/**"
+    - "/opt/**"
+    - "/usr/**"
+    - "/private/**"
+    - "~/.*/**"
+    - "**/*.app/**"
+    - "/Users/Shared/**"
+
+  test_fixture: fixtures/project.swiftpm-build/
+
+- id: project.nextjs-build
+  version: 2
+  tier: developer
+  category: package-caches
+  disposition: ask
+
+  summary: "Next.js build output"
+
+  name: "Next.js build output"
+
+  paths:
+    macos:
+      - "**/.next/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "The `.next` folder Next.js writes when you run `next dev` or `next build`, including its build cache."
+    regenerates: true
+    regenerate_cost: "Run `next build`, or start `next dev`, to build it again."
+    consequence: "The next build or dev start of this project is slower. If you serve it with `next start`, run `next build` first. Your own code is untouched."
+
+  preconditions:
+    - path_not_symlink
+    - min_age_days: 90
+
+  exclude:
+    - "~/Library/**"
+    - "~/Applications/**"
+    - "/Applications/**"
+    - "/Library/**"
+    - "/System/**"
+    - "/opt/**"
+    - "/usr/**"
+    - "/private/**"
+    - "~/.*/**"
+    - "**/*.app/**"
+    - "/Users/Shared/**"
+
+  test_fixture: fixtures/project.nextjs-build/

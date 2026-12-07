@@ -1,0 +1,61 @@
+- id: photos.library
+  version: 1
+  tier: everyday
+  category: photos-videos
+  disposition: never
+  name: Photos library
+  owner_app:
+    name: Photos
+    bundle_id: com.apple.Photos
+  paths:
+    macos:
+    - ~/Pictures/Photos Library.photoslibrary
+    windows: []
+    linux: []
+  explain:
+    what: Your photo and video library, including originals and anything not yet synced to iCloud.
+    regenerates: false
+    consequence: Never touched. Only Photos and iCloud Photos manage this file.
+  test_fixture: fixtures/photos.library/
+- id: photos.iphoto-legacy-library
+  version: 1
+  tier: everyday
+  category: photos-videos
+  disposition: ask
+  summary: "Photos and videos"
+  name: Old iPhoto library
+  paths:
+    macos:
+    - ~/Pictures/iPhoto Library.photolibrary
+    windows: []
+    linux: []
+  explain:
+    what: A photo library from Apple's old iPhoto app, from before you (or a previous owner of this Mac)
+      switched to Photos.
+    regenerates: false
+    consequence: Any photo or video in here that was never imported into your current Photos library is
+      gone for good.
+  preconditions:
+  - path_not_symlink
+  test_fixture: fixtures/photos.iphoto-legacy-library/
+- id: photos.photobooth-library
+  version: 1
+  tier: everyday
+  category: photos-videos
+  disposition: ask
+  summary: "Photos and videos"
+  name: Photo Booth library
+  paths:
+    macos:
+    - ~/Pictures/Photo Booth Library.photobooth
+    windows: []
+    linux: []
+  explain:
+    what: Pictures and videos taken with the Photo Booth app, stored separately from your main Photos
+      library.
+    regenerates: false
+    consequence: Anything in here that was never imported into your current Photos library is gone for
+      good.
+  preconditions:
+  - path_not_symlink
+  test_fixture: fixtures/photos.photobooth-library/

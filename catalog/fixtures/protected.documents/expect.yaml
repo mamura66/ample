@@ -1,0 +1,8 @@
+matches:
+  - "Documents"
+  - "Documents/tax-return.pdf"
+does_not_match:
+  - path: "Downloads"
+    claimed_by: downloads.aged-files
+  - path: "Downloads/old-invoice.pdf"
+    claimed_by: downloads.aged-files

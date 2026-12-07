@@ -1,0 +1,55 @@
+- id: sys.diagnostic-reports
+  version: 1
+  tier: developer
+  category: system-leftovers
+  disposition: safe
+
+  summary: "Crash and hang reports"
+
+  name: "Diagnostic and crash reports"
+
+  paths:
+    macos:
+      - "~/Library/Logs/DiagnosticReports/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Records macOS keeps each time an app crashes or hangs, for looking up what went wrong afterward."
+    regenerates: false
+    consequence: "You lose the history of past crashes. The next crash still gets its own report."
+
+  preconditions:
+    - path_not_symlink
+
+  test_fixture: fixtures/sys.diagnostic-reports/
+
+- id: sys.app-logs
+  version: 1
+  tier: developer
+  category: system-leftovers
+  disposition: safe
+
+  summary: "App log files"
+
+  name: "Application logs"
+
+  paths:
+    macos:
+      - "~/Library/Logs/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Log files apps write while running, kept for troubleshooting."
+    regenerates: true
+    regenerate_cost: "Apps start writing new logs immediately."
+    consequence: "You lose the history in these logs. Nothing about how the apps run changes."
+
+  preconditions:
+    - path_not_symlink
+
+  exclude:
+    - "**/DiagnosticReports/**"
+
+  test_fixture: fixtures/sys.app-logs/

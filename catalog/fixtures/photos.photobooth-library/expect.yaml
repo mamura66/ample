@@ -1,0 +1,12 @@
+matches:
+  - "Pictures/Photo Booth Library.photobooth"
+does_not_match:
+  - path: "Pictures"
+  - path: "Pictures/Photo Booth Library.photobooth/Pictures"
+  - path: "Pictures/Photo Booth Library.photobooth/Pictures/dummy.jpg"
+  - path: "Pictures/Photos Library.photoslibrary"
+    claimed_by: photos.library
+  - path: "Pictures/Photos Library.photoslibrary/database"
+    claimed_by: photos.library
+  - path: "Pictures/Photos Library.photoslibrary/database/Photos.sqlite"
+    claimed_by: photos.library

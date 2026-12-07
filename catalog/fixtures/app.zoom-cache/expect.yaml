@@ -1,0 +1,19 @@
+matches:
+  - "Library/Caches/us.zoom.xos"
+  - "Library/Caches/us.zoom.xos/webview"
+  - "Library/Caches/us.zoom.xos/webview/dummy"
+does_not_match:
+  - path: "Library"
+  - path: "Library/Caches"
+  - path: "Library/Application Support"
+  - path: "Library/Application Support/zoom.us"
+  - path: "Library/Application Support/zoom.us/data"
+  - path: "Library/Application Support/zoom.us/data/zoomus.db"
+  - path: "Documents"
+    claimed_by: protected.documents
+  - path: "Documents/Zoom"
+    claimed_by: protected.documents
+  - path: "Documents/Zoom/2026-09-07 Team standup"
+    claimed_by: protected.documents
+  - path: "Documents/Zoom/2026-09-07 Team standup/zoom_0.mp4"
+    claimed_by: protected.documents

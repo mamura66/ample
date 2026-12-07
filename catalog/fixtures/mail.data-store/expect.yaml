@@ -1,0 +1,10 @@
+matches:
+  - "Library/Mail"
+  - "Library/Mail/V10"
+  - "Library/Mail/V10/MailData"
+  - "Library/Mail/V10/MailData/Envelope Index"
+  - "Library/Mail/V10/abc-123-def"
+  - "Library/Mail/V10/abc-123-def/INBOX.mbox"
+  - "Library/Mail/V10/abc-123-def/INBOX.mbox/messages.sqlite"
+does_not_match:
+  - path: "Library"

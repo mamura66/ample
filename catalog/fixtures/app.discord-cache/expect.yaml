@@ -1,0 +1,8 @@
+matches:
+  - "Library/Application Support/discord/Cache"
+  - "Library/Application Support/discord/Cache/dummy"
+does_not_match:
+  - path: "Library"
+  - path: "Library/Application Support"
+  - path: "Library/Application Support/discord"
+  - path: "Library/Application Support/discord/settings.json"

@@ -1,0 +1,22 @@
+matches:
+  - ".cache/huggingface/hub"
+  - ".cache/huggingface/hub/models--org--model"
+  - ".cache/huggingface/hub/models--org--model/snapshots"
+  - ".cache/huggingface/hub/models--org--model/snapshots/abc123"
+  - ".cache/huggingface/hub/models--org--model/snapshots/abc123/config.json"
+does_not_match:
+  - path: ".cache"
+  - path: ".cache/huggingface"
+  - path: ".ollama"
+  - path: ".ollama/models"
+    claimed_by: ai.ollama-models
+  - path: ".ollama/models/manifests"
+    claimed_by: ai.ollama-models
+  - path: ".ollama/models/manifests/registry.ollama.ai"
+    claimed_by: ai.ollama-models
+  - path: ".ollama/models/manifests/registry.ollama.ai/library"
+    claimed_by: ai.ollama-models
+  - path: ".ollama/models/manifests/registry.ollama.ai/library/llama3"
+    claimed_by: ai.ollama-models
+  - path: ".ollama/models/manifests/registry.ollama.ai/library/llama3/latest"
+    claimed_by: ai.ollama-models

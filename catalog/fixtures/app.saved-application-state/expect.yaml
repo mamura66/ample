@@ -1,0 +1,8 @@
+matches:
+  - "Library/Saved Application State"
+  - "Library/Saved Application State/com.apple.TextEdit.savedState"
+  - "Library/Saved Application State/com.apple.TextEdit.savedState/windows.plist"
+does_not_match:
+  - path: "Library"
+  - path: "Library/Preferences"
+  - path: "Library/Preferences/com.apple.TextEdit.plist"

@@ -1,0 +1,10 @@
+matches:
+  - "Library/Logs"
+  - "Library/Logs/MyApp"
+  - "Library/Logs/MyApp/app.log"
+does_not_match:
+  - path: "Library"
+  - path: "Library/Logs/DiagnosticReports"
+    claimed_by: sys.diagnostic-reports
+  - path: "Library/Logs/DiagnosticReports/MyApp-2026-01-01-000000.ips"
+    claimed_by: sys.diagnostic-reports

@@ -1,0 +1,25 @@
+matches:
+  - "Pictures/Lightroom/Lightroom Catalog Previews.lrdata"
+  - "Pictures/Lightroom/Lightroom Catalog Previews.lrdata/previews.db"
+  - "Pictures/Lightroom/Lightroom Catalog Previews.lrdata/0"
+  - "Pictures/Lightroom/Lightroom Catalog Previews.lrdata/0/0A1B"
+  - "Pictures/Lightroom/Lightroom Catalog Previews.lrdata/0/0A1B/0A1B2C3D-4E5F-6071-8293-A4B5C6D7E8F9-1c2d3e4f.lrprev"
+  - "Pictures/Lightroom/Lightroom Catalog-v13 Previews.lrdata"
+  - "Pictures/Lightroom/Lightroom Catalog-v13 Previews.lrdata/previews.db"
+does_not_match:
+  - path: "Pictures"
+  - path: "Pictures/Lightroom"
+  - path: "Pictures/Lightroom/Lightroom Catalog Smart Previews.lrdata"
+  - path: "Pictures/Lightroom/Lightroom Catalog Smart Previews.lrdata/0"
+  - path: "Pictures/Lightroom/Lightroom Catalog Smart Previews.lrdata/0/0A1B"
+  - path: "Pictures/Lightroom/Lightroom Catalog Smart Previews.lrdata/0/0A1B/0A1B2C3D-4E5F-6071-8293-A4B5C6D7E8F9.dng"
+  - path: "Pictures/Lightroom/Lightroom Catalog.lrcat"
+  - path: "Pictures/Lightroom/Backups"
+  - path: "Pictures/Lightroom/Backups/2026-11-01 0915"
+  - path: "Pictures/Lightroom/Backups/2026-11-01 0915/Lightroom Catalog.lrcat.zip"
+  - path: "Pictures/Photos Library.photoslibrary"
+    claimed_by: photos.library
+  - path: "Pictures/Photos Library.photoslibrary/database"
+    claimed_by: photos.library
+  - path: "Pictures/Photos Library.photoslibrary/database/Photos.sqlite"
+    claimed_by: photos.library

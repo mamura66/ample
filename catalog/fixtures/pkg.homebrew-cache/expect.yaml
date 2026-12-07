@@ -1,0 +1,13 @@
+matches:
+  - "Library/Caches/Homebrew"
+  - "Library/Caches/Homebrew/downloads"
+  - "Library/Caches/Homebrew/downloads/dummy--wget-1.21.4.bottle.tar.gz"
+does_not_match:
+  - path: "Library"
+  - path: "Library/Caches"
+  - path: "Library/Caches/CocoaPods"
+    claimed_by: pkg.cocoapods-cache
+  - path: "Library/Caches/CocoaPods/Pods"
+    claimed_by: pkg.cocoapods-cache
+  - path: "Library/Caches/CocoaPods/Pods/dummy"
+    claimed_by: pkg.cocoapods-cache

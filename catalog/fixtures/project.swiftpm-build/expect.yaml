@@ -1,0 +1,47 @@
+matches:
+  - "code/old-tool/.build/arm64-apple-macosx"
+  - "code/old-tool/.build/arm64-apple-macosx/debug"
+  - "code/old-tool/.build/arm64-apple-macosx/debug/OldTool"
+  - "code/old-tool/.build/x86_64-apple-macosx"
+  - "code/old-tool/.build/x86_64-apple-macosx/release"
+  - "code/old-tool/.build/x86_64-apple-macosx/release/OldTool"
+does_not_match:
+  - path: "code"
+  - path: "code/old-tool"
+  - path: "code/old-tool/Package.swift"
+  - path: "code/old-tool/Package.resolved"
+  - path: "code/old-tool/Sources"
+  - path: "code/old-tool/Sources/OldTool"
+  - path: "code/old-tool/Sources/OldTool/main.swift"
+  - path: "code/old-tool/.build"
+  - path: "code/old-tool/.build/workspace-state.json"
+  - path: "code/old-tool/.build/checkouts"
+  - path: "code/old-tool/.build/checkouts/swift-argument-parser"
+  - path: "code/old-tool/.build/checkouts/swift-argument-parser/Package.swift"
+  - path: "Developer"
+    claimed_by: protected.developer-source
+  - path: "Developer/LiveTool"
+    claimed_by: protected.developer-source
+  - path: "Developer/LiveTool/.build"
+    claimed_by: protected.developer-source
+  - path: "Developer/LiveTool/.build/arm64-apple-macosx"
+    claimed_by: protected.developer-source
+  - path: "Developer/LiveTool/.build/arm64-apple-macosx/debug"
+    claimed_by: protected.developer-source
+  - path: "Developer/LiveTool/.build/arm64-apple-macosx/debug/LiveTool"
+    claimed_by: protected.developer-source
+  - path: ".claude"
+  - path: ".claude/plugins"
+  - path: ".claude/plugins/x"
+  - path: ".claude/plugins/x/.build"
+  - path: ".claude/plugins/x/.build/arm64-apple-macosx"
+  - path: ".claude/plugins/x/.build/arm64-apple-macosx/debug"
+  - path: ".claude/plugins/x/.build/arm64-apple-macosx/debug/x"
+  - path: "tools"
+  - path: "tools/Example.app"
+  - path: "tools/Example.app/Contents"
+  - path: "tools/Example.app/Contents/Resources"
+  - path: "tools/Example.app/Contents/Resources/.build"
+  - path: "tools/Example.app/Contents/Resources/.build/arm64-apple-macosx"
+  - path: "tools/Example.app/Contents/Resources/.build/arm64-apple-macosx/debug"
+  - path: "tools/Example.app/Contents/Resources/.build/arm64-apple-macosx/debug/x"

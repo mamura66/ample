@@ -1,0 +1,15 @@
+matches:
+  - "Library/Caches/org.swift.swiftpm"
+  - "Library/Caches/org.swift.swiftpm/repositories"
+  - "Library/Caches/org.swift.swiftpm/repositories/checkouts"
+  - "Library/Caches/org.swift.swiftpm/repositories/checkouts/example.git"
+  - "Library/Caches/org.swift.swiftpm/repositories/checkouts/example.git/HEAD"
+does_not_match:
+  - path: "Library"
+  - path: "Library/Caches"
+  - path: "Library/Caches/com.apple.dt.Xcode"
+    claimed_by: xcode.general-cache
+  - path: "Library/Caches/com.apple.dt.Xcode/IndexCache"
+    claimed_by: xcode.general-cache
+  - path: "Library/Caches/com.apple.dt.Xcode/IndexCache/index.db"
+    claimed_by: xcode.general-cache

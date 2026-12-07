@@ -1,0 +1,62 @@
+- id: docker.desktop-vm-disk
+  version: 1
+  tier: developer
+  category: containers
+  disposition: ask
+
+  summary: "Docker images, build cache"
+
+  name: "Docker images and build cache"
+  owner_app:
+    name: "Docker Desktop"
+    bundle_id: com.docker.docker
+
+  paths:
+    macos:
+      - "~/Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw"
+      - "~/Library/Containers/com.docker.docker/Data/vms/0/data/Docker.qcow2"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Every image, stopped container and build cache layer Docker Desktop is holding, stored in one virtual disk."
+    regenerates: true
+    regenerate_cost: "Images are pulled again the next time you run them. Anything in an unnamed volume that wasn't backed up is not recoverable."
+    consequence: "Your images, stopped containers and build cache are gone. Docker Desktop starts fresh."
+
+  native_command:
+    macos: "docker system prune --filter until=720h -f"
+
+  preconditions:
+    - owner_app_not_running
+    - path_not_symlink
+
+  test_fixture: fixtures/docker.desktop-vm-disk/
+
+- id: docker.desktop-logs
+  version: 1
+  tier: developer
+  category: containers
+  disposition: safe
+
+  name: "Docker Desktop logs"
+  owner_app:
+    name: "Docker Desktop"
+    bundle_id: com.docker.docker
+
+  paths:
+    macos:
+      - "~/Library/Containers/com.docker.docker/Data/log/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Diagnostic logs Docker Desktop writes while it runs."
+    regenerates: true
+    regenerate_cost: "Docker Desktop starts writing new logs immediately."
+    consequence: "You lose Docker Desktop's history for diagnosing a past problem. Nothing else changes."
+
+  preconditions:
+    - path_not_symlink
+
+  test_fixture: fixtures/docker.desktop-logs/

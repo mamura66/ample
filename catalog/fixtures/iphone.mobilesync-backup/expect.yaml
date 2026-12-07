@@ -1,0 +1,9 @@
+matches:
+  - "Library/Application Support/MobileSync/Backup"
+  - "Library/Application Support/MobileSync/Backup/00008030-000A1B2C3D4E5F6G"
+  - "Library/Application Support/MobileSync/Backup/00008030-000A1B2C3D4E5F6G/Info.plist"
+  - "Library/Application Support/MobileSync/Backup/00008030-000A1B2C3D4E5F6G/Manifest.db"
+does_not_match:
+  - path: "Library"
+  - path: "Library/Application Support"
+  - path: "Library/Application Support/MobileSync"

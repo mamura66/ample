@@ -1,0 +1,18 @@
+matches:
+  - ".m2/repository"
+  - ".m2/repository/com"
+  - ".m2/repository/com/example"
+  - ".m2/repository/com/example/dummy"
+  - ".m2/repository/com/example/dummy/1.0"
+  - ".m2/repository/com/example/dummy/1.0/dummy-1.0.jar"
+does_not_match:
+  - path: ".m2"
+  - path: ".gradle"
+  - path: ".gradle/caches"
+    claimed_by: pkg.gradle-cache
+  - path: ".gradle/caches/modules-2"
+    claimed_by: pkg.gradle-cache
+  - path: ".gradle/caches/modules-2/files-2.1"
+    claimed_by: pkg.gradle-cache
+  - path: ".gradle/caches/modules-2/files-2.1/dummy"
+    claimed_by: pkg.gradle-cache

@@ -1,0 +1,16 @@
+matches:
+  - "Library/pnpm/store"
+  - "Library/pnpm/store/v3"
+  - "Library/pnpm/store/v3/files"
+  - "Library/pnpm/store/v3/files/00"
+  - "Library/pnpm/store/v3/files/00/dummy"
+does_not_match:
+  - path: "Library"
+  - path: "Library/pnpm"
+  - path: "Library/Caches"
+  - path: "Library/Caches/pip"
+    claimed_by: pkg.pip-cache
+  - path: "Library/Caches/pip/wheels"
+    claimed_by: pkg.pip-cache
+  - path: "Library/Caches/pip/wheels/dummy.whl"
+    claimed_by: pkg.pip-cache

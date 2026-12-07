@@ -1,0 +1,106 @@
+- id: trash.emptied-trash
+  version: 1
+  tier: everyday
+  category: trash-installers
+  disposition: safe
+
+  summary: "Files you already deleted"
+
+  name: "Items in the Trash"
+
+  paths:
+    macos:
+      - "~/.Trash/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Files and folders you've already moved to the Trash."
+    regenerates: false
+    consequence: "Anything in the Trash is gone for good, exactly as if you'd chosen Empty Trash yourself."
+
+  preconditions:
+    - path_not_symlink
+
+  test_fixture: fixtures/trash.emptied-trash/
+
+- id: trash.macos-installer-app
+  version: 1
+  tier: everyday
+  category: trash-installers
+  disposition: ask
+
+  name: "macOS installer"
+
+  paths:
+    macos:
+      - "/Applications/Install macOS *.app"
+    windows: []
+    linux: []
+
+  explain:
+    what: "A full macOS installer that was downloaded ahead of an upgrade and kept afterward."
+    regenerates: true
+    regenerate_cost: "Software Update downloads it again, which can take a while depending on your connection — these are large downloads."
+    consequence: "You'd need to download it again from Software Update to reinstall or create a bootable installer with this version."
+
+  preconditions:
+    - path_not_symlink
+
+  test_fixture: fixtures/trash.macos-installer-app/
+
+- id: trash.downloaded-dmg
+  version: 1
+  tier: everyday
+  category: trash-installers
+  disposition: ask
+
+  summary: "Downloaded disk images"
+
+  name: "Old app installers (.dmg)"
+
+  paths:
+    macos:
+      - "~/Downloads/*.dmg"
+    windows: []
+    linux: []
+
+  explain:
+    what: "A disk image you downloaded to install an app, usually no longer needed once the app is installed."
+    regenerates: true
+    regenerate_cost: "Usually a few minutes to redownload from the developer's site, if you need it again."
+    consequence: "You'd need to download it again to reinstall this exact version."
+
+  preconditions:
+    - path_not_symlink
+    - min_age_days: 30
+
+  test_fixture: fixtures/trash.downloaded-dmg/
+
+- id: trash.downloaded-pkg
+  version: 1
+  tier: everyday
+  category: trash-installers
+  disposition: ask
+
+  summary: "Downloaded installer packages"
+
+  name: "Old app installers (.pkg)"
+
+  paths:
+    macos:
+      - "~/Downloads/*.pkg"
+    windows: []
+    linux: []
+
+  explain:
+    what: "An installer package you downloaded to install an app, usually no longer needed once the app is installed."
+    regenerates: true
+    regenerate_cost: "Usually a few minutes to redownload from the developer's site, if you need it again."
+    consequence: "You'd need to download it again to reinstall this exact version."
+
+  preconditions:
+    - path_not_symlink
+    - min_age_days: 30
+
+  test_fixture: fixtures/trash.downloaded-pkg/

@@ -1,0 +1,9 @@
+matches:
+  - "Movies/CacheClip"
+  - "Movies/CacheClip/7b2e1c4a-0d3f-4e5a-9b8c-1f2e3d4c5b6a"
+  - "Movies/CacheClip/7b2e1c4a-0d3f-4e5a-9b8c-1f2e3d4c5b6a/0001.dvcc"
+does_not_match:
+  - path: "Movies"
+  - path: "Movies/.gallery"
+  - path: "Movies/.gallery/Still 1.1.1.dpx"
+  - path: "Movies/Interview A001.mov"

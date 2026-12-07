@@ -1,0 +1,266 @@
+- id: ai.cursor-caches
+  version: 1
+  tier: developer
+  category: system-leftovers
+  disposition: safe
+
+  summary: "Cursor caches and logs"
+
+  name: "Cursor caches and logs"
+  owner_app:
+    name: "Cursor"
+    bundle_id: com.todesktop.230313mzl4w4u92
+
+  paths:
+    macos:
+      - "~/Library/Application Support/Cursor/Cache/**"
+      - "~/Library/Application Support/Cursor/Code Cache/**"
+      - "~/Library/Application Support/Cursor/GPUCache/**"
+      - "~/Library/Application Support/Cursor/CachedData/**"
+      - "~/Library/Application Support/Cursor/CachedExtensionVSIXs/**"
+      - "~/Library/Application Support/Cursor/logs/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Files Cursor keeps so it starts and draws its windows faster, copies of extension packages it has downloaded, and the log files it writes while it runs."
+    regenerates: true
+    regenerate_cost: "Cursor rebuilds these as you use it."
+    consequence: "Cursor starts a little slower the next time you open it, and its old logs are gone. Your chats, settings and installed extensions are not touched."
+
+  preconditions:
+    - owner_app_not_running
+    - path_not_symlink
+
+  test_fixture: fixtures/ai.cursor-caches/
+
+- id: ai.cursor-chat-history
+  version: 1
+  tier: developer
+  category: ai-models
+  disposition: never
+
+  name: "Cursor chat history"
+  owner_app:
+    name: "Cursor"
+    bundle_id: com.todesktop.230313mzl4w4u92
+
+  paths:
+    macos:
+      - "~/Library/Application Support/Cursor/User/globalStorage/state.vscdb"
+      - "~/Library/Application Support/Cursor/User/globalStorage/state.vscdb-wal"
+      - "~/Library/Application Support/Cursor/User/globalStorage/state.vscdb-shm"
+      - "~/Library/Application Support/Cursor/User/workspaceStorage"
+      - "~/.cursor/projects"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Your Cursor chats, agent history and checkpoints, for every project."
+    regenerates: false
+    consequence: "Never touched. To keep less, use Cursor's own command Developer: Delete Old Chats in the Command Palette. It removes old chats for good, so export any you want to keep first."
+
+  test_fixture: fixtures/ai.cursor-chat-history/
+
+- id: ai.claude-desktop-cache
+  version: 1
+  tier: everyday
+  category: app-caches
+  disposition: safe
+
+  summary: "Cached app and web files"
+
+  name: "Claude cache"
+  owner_app:
+    name: "Claude"
+    bundle_id: com.anthropic.claudefordesktop
+
+  paths:
+    macos:
+      - "~/Library/Application Support/Claude/Cache/**"
+      - "~/Library/Application Support/Claude/Code Cache/**"
+      - "~/Library/Application Support/Claude/GPUCache/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Web and app files the Claude desktop app keeps so its windows open faster."
+    regenerates: true
+    regenerate_cost: "Claude rebuilds this as you use it."
+    consequence: "Claude opens a little slower the next time. Your chats, projects and settings are not touched."
+
+  preconditions:
+    - owner_app_not_running
+    - path_not_symlink
+
+  test_fixture: fixtures/ai.claude-desktop-cache/
+
+- id: ai.claude-code-logs
+  version: 2
+  tier: developer
+  category: system-leftovers
+  disposition: safe
+
+  summary: "Claude Code logs"
+
+  name: "Claude Code logs"
+  owner_app:
+    name: "Claude Code"
+
+  paths:
+    macos:
+      - "~/Library/Caches/claude-cli-nodejs/**"
+      - "~/.claude/debug/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Log files Claude Code writes about its connections to MCP servers, and the debug logs it writes when debug logging is on."
+    regenerates: true
+    regenerate_cost: "Claude Code writes new logs as it runs."
+    consequence: "You lose the history in these logs. Your conversations, settings and plugins are not touched."
+
+  preconditions:
+    - path_not_symlink
+    - min_age_days: 2
+
+  test_fixture: fixtures/ai.claude-code-logs/
+
+- id: ai.claude-code-history
+  version: 1
+  tier: developer
+  category: ai-models
+  disposition: never
+
+  name: "Claude Code conversation history"
+  owner_app:
+    name: "Claude Code"
+
+  paths:
+    macos:
+      - "~/.claude/projects"
+      - "~/.claude/file-history"
+      - "~/.claude/history.jsonl"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Your Claude Code conversations, the notes it keeps for each project, the file snapshots it uses to rewind changes, and the prompts you have typed."
+    regenerates: false
+    consequence: "Never touched. Claude Code already removes conversations older than 30 days by default. To keep less, shorten that period in Claude Code's settings. To remove one project's history, run claude project purge in older versions, or claude purge in newer ones."
+
+  test_fixture: fixtures/ai.claude-code-history/
+
+- id: ai.codex-logs
+  version: 2
+  tier: developer
+  category: system-leftovers
+  disposition: safe
+
+  summary: "Codex logs"
+
+  name: "Codex logs"
+  owner_app:
+    name: "Codex"
+
+  paths:
+    macos:
+      - "~/.codex/log/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Plain-text log files the OpenAI Codex command-line tool writes. Older versions wrote them by default; current versions write them only when you turn on its plain-text log."
+    regenerates: true
+    regenerate_cost: "Codex writes new logs only while its plain-text log is on."
+    consequence: "You lose the history in these logs. Your sessions, settings and sign-in are not touched."
+
+  preconditions:
+    - path_not_symlink
+    - min_age_days: 2
+
+  test_fixture: fixtures/ai.codex-logs/
+
+- id: ai.codex-history
+  version: 2
+  tier: developer
+  category: ai-models
+  disposition: never
+
+  name: "Codex session history"
+  owner_app:
+    name: "Codex"
+
+  paths:
+    macos:
+      - "~/.codex/sessions"
+      - "~/.codex/archived_sessions"
+      - "~/.codex/history.jsonl"
+      - "~/.codex/thread_history_*.sqlite*"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Your Codex sessions and threads, the sessions you archived, and your message history."
+    regenerates: false
+    consequence: "Never touched. Codex keeps these so you can resume a session. To cap the size of the history file, set history.max_bytes in Codex's config file."
+
+  test_fixture: fixtures/ai.codex-history/
+
+- id: ai.opencode-logs
+  version: 2
+  tier: developer
+  category: system-leftovers
+  disposition: safe
+
+  summary: "opencode logs"
+
+  name: "opencode logs"
+  owner_app:
+    name: "opencode"
+
+  paths:
+    macos:
+      - "~/.local/share/opencode/log/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Log files opencode writes while it runs. Heap snapshots saved in the same folder are not included."
+    regenerates: true
+    regenerate_cost: "opencode writes new logs as it runs."
+    consequence: "You lose the history in these logs. Your sessions, settings and sign-ins are not touched."
+
+  preconditions:
+    - path_not_symlink
+    - min_age_days: 2
+
+  exclude:
+    - "**/*.heapsnapshot"
+
+  test_fixture: fixtures/ai.opencode-logs/
+
+- id: ai.opencode-history
+  version: 1
+  tier: developer
+  category: ai-models
+  disposition: never
+
+  name: "opencode session database"
+  owner_app:
+    name: "opencode"
+
+  paths:
+    macos:
+      - "~/.local/share/opencode/opencode.db"
+      - "~/.local/share/opencode/opencode.db-wal"
+      - "~/.local/share/opencode/opencode.db-shm"
+    windows: []
+    linux: []
+
+  explain:
+    what: "The database where opencode keeps your sessions and messages, and your sign-ins to model providers."
+    regenerates: false
+    consequence: "Never touched. opencode's own documentation says not to edit this database to manage your sign-ins."
+
+  test_fixture: fixtures/ai.opencode-history/

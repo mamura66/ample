@@ -1,0 +1,14 @@
+matches:
+  - "Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw"
+does_not_match:
+  - path: "Library"
+  - path: "Library/Containers"
+  - path: "Library/Containers/com.docker.docker"
+  - path: "Library/Containers/com.docker.docker/Data"
+  - path: "Library/Containers/com.docker.docker/Data/vms"
+  - path: "Library/Containers/com.docker.docker/Data/vms/0"
+  - path: "Library/Containers/com.docker.docker/Data/vms/0/data"
+  - path: "Library/Containers/com.docker.docker/Data/log"
+    claimed_by: docker.desktop-logs
+  - path: "Library/Containers/com.docker.docker/Data/log/vm.log"
+    claimed_by: docker.desktop-logs

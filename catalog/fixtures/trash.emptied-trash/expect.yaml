@@ -1,0 +1,8 @@
+matches:
+  - ".Trash"
+  - ".Trash/old-file.txt"
+does_not_match:
+  - path: "Documents"
+    claimed_by: protected.documents
+  - path: "Documents/keep-me.txt"
+    claimed_by: protected.documents

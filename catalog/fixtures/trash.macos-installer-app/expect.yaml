@@ -1,0 +1,9 @@
+matches:
+  - "Applications/Install macOS Sonoma.app"
+does_not_match:
+  - path: "Applications"
+  - path: "Applications/Install macOS Sonoma.app/Contents"
+  - path: "Applications/Install macOS Sonoma.app/Contents/Info.plist"
+  - path: "Applications/TextEdit.app"
+  - path: "Applications/TextEdit.app/Contents"
+  - path: "Applications/TextEdit.app/Contents/Info.plist"

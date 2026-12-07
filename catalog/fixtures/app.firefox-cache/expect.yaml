@@ -1,0 +1,15 @@
+matches:
+  - "Library/Caches/Firefox/Profiles/abc123.default/cache2"
+  - "Library/Caches/Firefox/Profiles/abc123.default/cache2/entries"
+  - "Library/Caches/Firefox/Profiles/abc123.default/cache2/entries/dummy"
+does_not_match:
+  - path: "Library"
+  - path: "Library/Caches"
+  - path: "Library/Caches/Firefox"
+  - path: "Library/Caches/Firefox/Profiles"
+  - path: "Library/Caches/Firefox/Profiles/abc123.default"
+  - path: "Library/Application Support"
+  - path: "Library/Application Support/Firefox"
+  - path: "Library/Application Support/Firefox/Profiles"
+  - path: "Library/Application Support/Firefox/Profiles/abc123.default"
+  - path: "Library/Application Support/Firefox/Profiles/abc123.default/places.sqlite"

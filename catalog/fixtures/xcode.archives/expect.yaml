@@ -1,0 +1,23 @@
+matches:
+  - "Library/Developer/Xcode/Archives"
+  - "Library/Developer/Xcode/Archives/2026-01-01"
+  - "Library/Developer/Xcode/Archives/2026-01-01/Fieldwork.xcarchive"
+  - "Library/Developer/Xcode/Archives/2026-01-01/Fieldwork.xcarchive/Info.plist"
+does_not_match:
+  - path: "Library"
+  - path: "Library/Developer"
+  - path: "Library/Developer/Xcode"
+  - path: "Library/Developer/Xcode/DerivedData"
+    claimed_by: xcode.deriveddata
+  - path: "Library/Developer/Xcode/DerivedData/Fieldwork-cxqmn"
+    claimed_by: xcode.deriveddata
+  - path: "Library/Developer/Xcode/DerivedData/Fieldwork-cxqmn/Build"
+    claimed_by: xcode.deriveddata
+  - path: "Library/Developer/Xcode/DerivedData/Fieldwork-cxqmn/Build/Products"
+    claimed_by: xcode.deriveddata
+  - path: "Library/Developer/Xcode/DerivedData/Fieldwork-cxqmn/Build/Products/Debug"
+    claimed_by: xcode.deriveddata
+  - path: "Library/Developer/Xcode/DerivedData/Fieldwork-cxqmn/Build/Products/Debug/Fieldwork.app"
+    claimed_by: xcode.deriveddata
+  - path: "Library/Developer/Xcode/DerivedData/Fieldwork-cxqmn/Build/Products/Debug/Fieldwork.app/Info.plist"
+    claimed_by: xcode.deriveddata

@@ -1,0 +1,490 @@
+- id: pkg.npm-cache
+  version: 2
+  tier: developer
+  category: package-caches
+  disposition: safe
+
+  summary: "Downloaded packages"
+
+  name: "npm cache"
+
+  paths:
+    macos:
+      - "~/.npm/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Downloaded packages npm keeps so it doesn't fetch them again on your next install."
+    regenerates: true
+    regenerate_cost: "Your next install downloads packages again."
+    consequence: "Your next `npm install` is slower. Nothing else changes."
+
+  preconditions:
+    - path_not_symlink
+
+  test_fixture: fixtures/pkg.npm-cache/
+
+- id: pkg.yarn-cache
+  version: 2
+  tier: developer
+  category: package-caches
+  disposition: safe
+
+  summary: "Downloaded packages"
+
+  name: "Yarn cache"
+
+  paths:
+    macos:
+      - "~/Library/Caches/Yarn/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Downloaded packages Yarn keeps so it doesn't fetch them again on your next install."
+    regenerates: true
+    regenerate_cost: "Your next install downloads packages again."
+    consequence: "Your next `yarn install` is slower. Nothing else changes."
+
+  preconditions:
+    - path_not_symlink
+
+  test_fixture: fixtures/pkg.yarn-cache/
+
+- id: pkg.pip-cache
+  version: 2
+  tier: developer
+  category: package-caches
+  disposition: safe
+
+  summary: "Downloaded packages"
+
+  name: "pip cache"
+
+  paths:
+    macos:
+      - "~/Library/Caches/pip/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Downloaded Python packages pip keeps so it doesn't fetch them again on your next install."
+    regenerates: true
+    regenerate_cost: "Your next install downloads packages again."
+    consequence: "Your next `pip install` is slower. Nothing else changes."
+
+  preconditions:
+    - path_not_symlink
+
+  test_fixture: fixtures/pkg.pip-cache/
+
+- id: pkg.pnpm-store
+  version: 2
+  tier: developer
+  category: package-caches
+  disposition: safe
+
+  summary: "Downloaded packages"
+
+  name: "pnpm content-addressable store"
+
+  paths:
+    macos:
+      - "~/Library/pnpm/store/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "The shared package store pnpm uses across all your projects so it doesn't download the same package twice."
+    regenerates: true
+    regenerate_cost: "Your next install downloads packages again."
+    consequence: "Your next `pnpm install` is slower for every project. Nothing else changes."
+
+  preconditions:
+    - path_not_symlink
+
+  test_fixture: fixtures/pkg.pnpm-store/
+
+- id: pkg.cargo-registry-cache
+  version: 1
+  tier: developer
+  category: package-caches
+  disposition: safe
+
+  summary: "Downloaded packages"
+
+  name: "Cargo registry cache"
+
+  paths:
+    macos:
+      - "~/.cargo/registry/cache/**"
+      - "~/.cargo/registry/src/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Downloaded Rust crates Cargo keeps so it doesn't fetch them again on your next build."
+    regenerates: true
+    regenerate_cost: "Your next build downloads crates again."
+    consequence: "Your next `cargo build` is slower. Nothing else changes."
+
+  preconditions:
+    - path_not_symlink
+
+  test_fixture: fixtures/pkg.cargo-registry-cache/
+
+- id: pkg.go-build-cache
+  version: 2
+  tier: developer
+  category: package-caches
+  disposition: safe
+
+  summary: "Compiled build artifacts"
+
+  name: "Go build cache"
+
+  paths:
+    macos:
+      - "~/Library/Caches/go-build/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Compiled build artifacts the Go toolchain keeps so it doesn't recompile unchanged code."
+    regenerates: true
+    regenerate_cost: "Your next build recompiles from scratch."
+    consequence: "Your next `go build` is slower. Nothing else changes."
+
+  preconditions:
+    - path_not_symlink
+
+  test_fixture: fixtures/pkg.go-build-cache/
+
+- id: pkg.go-mod-cache
+  version: 2
+  tier: developer
+  category: package-caches
+  disposition: safe
+
+  summary: "Downloaded packages"
+
+  name: "Go module cache"
+
+  paths:
+    macos:
+      - "~/go/pkg/mod/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Downloaded Go module dependencies kept so they don't need to be fetched again."
+    regenerates: true
+    regenerate_cost: "Your next build downloads modules again."
+    consequence: "Your next `go build` is slower. Nothing else changes."
+
+  preconditions:
+    - path_not_symlink
+
+  test_fixture: fixtures/pkg.go-mod-cache/
+
+- id: pkg.homebrew-cache
+  version: 2
+  tier: developer
+  category: package-caches
+  disposition: safe
+
+  summary: "Downloaded installers"
+
+  name: "Homebrew download cache"
+  owner_app:
+    name: "Homebrew"
+
+  paths:
+    macos:
+      - "~/Library/Caches/Homebrew/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Downloaded installers for formulas and casks Homebrew keeps after installing them."
+    regenerates: true
+    regenerate_cost: "Homebrew downloads the file again if it needs to reinstall that version."
+    consequence: "Nothing you have installed changes. A future reinstall of the same version downloads again."
+
+  preconditions:
+    - path_not_symlink
+
+  test_fixture: fixtures/pkg.homebrew-cache/
+
+- id: pkg.cocoapods-cache
+  version: 2
+  tier: developer
+  category: package-caches
+  disposition: safe
+
+  summary: "Downloaded packages"
+
+  name: "CocoaPods cache"
+
+  paths:
+    macos:
+      - "~/Library/Caches/CocoaPods/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Downloaded pods CocoaPods keeps so it doesn't fetch them again on your next `pod install`."
+    regenerates: true
+    regenerate_cost: "Your next install downloads pods again."
+    consequence: "Your next `pod install` is slower. Nothing else changes."
+
+  preconditions:
+    - path_not_symlink
+
+  test_fixture: fixtures/pkg.cocoapods-cache/
+
+- id: pkg.gradle-cache
+  version: 1
+  tier: developer
+  category: package-caches
+  disposition: safe
+
+  summary: "Packages and build outputs"
+
+  name: "Gradle cache"
+
+  paths:
+    macos:
+      - "~/.gradle/caches/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Downloaded dependencies and build outputs Gradle keeps so it doesn't fetch or rebuild them again."
+    regenerates: true
+    regenerate_cost: "Your next build downloads dependencies and rebuilds from scratch."
+    consequence: "Your next Gradle build is slower. Nothing else changes."
+
+  preconditions:
+    - path_not_symlink
+
+  test_fixture: fixtures/pkg.gradle-cache/
+
+- id: pkg.maven-repository
+  version: 1
+  tier: developer
+  category: package-caches
+  disposition: ask
+
+  summary: "Downloaded and built artifacts"
+
+  name: "Maven local repository"
+
+  paths:
+    macos:
+      - "~/.m2/repository/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Downloaded dependencies Maven keeps, plus any artifact you built and installed locally with `mvn install`."
+    regenerates: true
+    regenerate_cost: "Downloaded dependencies are fetched again. An artifact you built and installed locally has to be rebuilt from its own source."
+    consequence: "Your next build re-downloads public dependencies. A locally-installed artifact with no other source is gone until you rebuild it."
+
+  preconditions:
+    - path_not_symlink
+
+  test_fixture: fixtures/pkg.maven-repository/
+
+- id: pkg.node-modules-dormant
+  version: 3
+  tier: developer
+  category: package-caches
+  disposition: ask
+
+  summary: "Installed project dependencies"
+
+  name: "node_modules in dormant projects"
+
+  paths:
+    macos:
+      - "**/node_modules/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Installed JavaScript dependencies inside a project, in a `node_modules` folder that has not changed in a long time."
+    regenerates: true
+    regenerate_cost: "Running `npm install` (or `yarn`/`pnpm install`) again downloads everything back."
+    consequence: "The project won't run until you reinstall its dependencies. Your own code is untouched."
+
+  preconditions:
+    - path_not_symlink
+    - min_age_days: 90
+
+  exclude:
+    - "~/Library/**"
+    - "~/Applications/**"
+    - "/Applications/**"
+    - "/Library/**"
+    - "/System/**"
+    - "/opt/**"
+    - "/usr/**"
+    - "/private/**"
+    - "~/.*/**"
+    - "**/*.app/**"
+    - "/Users/Shared/**"
+
+  test_fixture: fixtures/pkg.node-modules-dormant/
+
+- id: pkg.playwright-browsers
+  version: 2
+  tier: developer
+  category: package-caches
+  disposition: ask
+
+  summary: "Browsers for automated tests"
+
+  name: "Playwright browsers"
+
+  paths:
+    macos:
+      - "~/Library/Caches/ms-playwright/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Chromium, Firefox and WebKit builds that Playwright downloads so your browser tests can run."
+    regenerates: true
+    regenerate_cost: "Run `npx playwright install`, or `playwright install` for Python, to download them again."
+    consequence: "Playwright tests stop with a missing-browser error until you run the install command. Tools that drive these browsers, such as Playwright MCP, also need the install command. Nothing else changes."
+
+  preconditions:
+    - path_not_symlink
+
+  exclude:
+    - "~/Library/Caches/ms-playwright/mcp-*/**"
+
+  test_fixture: fixtures/pkg.playwright-browsers/
+
+- id: pkg.uv-cache
+  version: 1
+  tier: developer
+  category: package-caches
+  disposition: ask
+
+  summary: "Downloaded packages"
+
+  name: "uv cache"
+
+  paths:
+    macos:
+      - "~/.cache/uv/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Downloaded and built Python packages uv keeps so it can set up environments without fetching them again."
+    regenerates: true
+    regenerate_cost: "Your next `uv sync` or `uv run` downloads packages again, and builds again any that come only as source code."
+    consequence: "Your next uv install is slower. Tools you run with `uvx` set themselves up again. An environment you set up with uv's symlink option stops working until you set it up again."
+
+  preconditions:
+    - path_not_symlink
+
+  test_fixture: fixtures/pkg.uv-cache/
+
+- id: pkg.conda-tarballs
+  version: 2
+  tier: developer
+  category: package-caches
+  disposition: safe
+
+  summary: "Downloaded package archives"
+
+  name: "conda package downloads"
+
+  paths:
+    macos:
+      - "~/miniconda3/pkgs/*.conda"
+      - "~/miniconda3/pkgs/*.tar.bz2"
+      - "~/anaconda3/pkgs/*.conda"
+      - "~/anaconda3/pkgs/*.tar.bz2"
+      - "~/miniforge3/pkgs/*.conda"
+      - "~/miniforge3/pkgs/*.tar.bz2"
+      - "~/.conda/pkgs/*.conda"
+      - "~/.conda/pkgs/*.tar.bz2"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Package archives conda downloaded. conda unpacks each one in the same folder before it installs it, so the archive is no longer needed."
+    regenerates: true
+    regenerate_cost: "conda downloads an archive again only if it needs that exact package and no longer has it unpacked."
+    consequence: "Nothing changes in any of your environments."
+
+  preconditions:
+    - path_not_symlink
+    - min_age_days: 2
+
+  test_fixture: fixtures/pkg.conda-tarballs/
+
+- id: pkg.bun-cache
+  version: 2
+  tier: developer
+  category: package-caches
+  disposition: safe
+
+  summary: "Downloaded packages"
+
+  name: "Bun install cache"
+
+  paths:
+    macos:
+      - "~/.bun/install/cache/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Downloaded packages Bun keeps so it doesn't fetch them again on your next install."
+    regenerates: true
+    regenerate_cost: "Your next install downloads packages again."
+    consequence: "Your next `bun install` is slower. Nothing else changes."
+
+  preconditions:
+    - path_not_symlink
+    - min_age_days: 2
+
+  test_fixture: fixtures/pkg.bun-cache/
+
+- id: pkg.deno-cache
+  version: 2
+  tier: developer
+  category: package-caches
+  disposition: safe
+
+  summary: "Downloaded modules"
+
+  name: "Deno module cache"
+
+  paths:
+    macos:
+      - "~/Library/Caches/deno/remote/**"
+      - "~/Library/Caches/deno/npm/**"
+      - "~/Library/Caches/deno/gen/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Remote modules and npm packages Deno downloaded, and the JavaScript it compiled from your TypeScript."
+    regenerates: true
+    regenerate_cost: "Deno downloads and compiles what it needs again the next time you run a script."
+    consequence: "Your next `deno run` is slower. Data your scripts saved with localStorage is kept. Nothing else changes."
+
+  preconditions:
+    - path_not_symlink
+    - min_age_days: 2
+
+  test_fixture: fixtures/pkg.deno-cache/

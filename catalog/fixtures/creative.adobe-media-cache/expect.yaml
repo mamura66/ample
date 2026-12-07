@@ -1,0 +1,17 @@
+matches:
+  - "Library/Application Support/Adobe/Common/Media Cache Files"
+  - "Library/Application Support/Adobe/Common/Media Cache Files/Interview A001 48000.cfa"
+  - "Library/Application Support/Adobe/Common/Media Cache Files/Interview A001.pek"
+does_not_match:
+  - path: "Library"
+  - path: "Library/Application Support"
+  - path: "Library/Application Support/Adobe"
+  - path: "Library/Application Support/Adobe/Common"
+  - path: "Library/Application Support/Adobe/Common/Media Cache"
+  - path: "Library/Application Support/Adobe/Common/Media Cache/Interview A001.mcdb"
+  - path: "Library/Application Support/Adobe/Common/Plug-ins"
+  - path: "Library/Application Support/Adobe/Common/Plug-ins/7.0"
+  - path: "Library/Application Support/Adobe/Common/Plug-ins/7.0/MediaCore"
+  - path: "Library/Application Support/Adobe/Common/Plug-ins/7.0/MediaCore/ExamplePlugin.plugin"
+  - path: "Movies"
+  - path: "Movies/Interview A001.mov"

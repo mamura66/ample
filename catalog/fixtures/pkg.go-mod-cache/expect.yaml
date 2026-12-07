@@ -1,0 +1,16 @@
+matches:
+  - "go/pkg/mod"
+  - "go/pkg/mod/example.com"
+  - "go/pkg/mod/example.com/pkg@v1.0.0"
+  - "go/pkg/mod/example.com/pkg@v1.0.0/go.mod"
+does_not_match:
+  - path: "go"
+  - path: "go/pkg"
+  - path: "Library"
+  - path: "Library/Caches"
+  - path: "Library/Caches/go-build"
+    claimed_by: pkg.go-build-cache
+  - path: "Library/Caches/go-build/00"
+    claimed_by: pkg.go-build-cache
+  - path: "Library/Caches/go-build/00/0000dummy-a"
+    claimed_by: pkg.go-build-cache

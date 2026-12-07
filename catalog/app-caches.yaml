@@ -1,0 +1,244 @@
+- id: app.safari-cache
+  version: 1
+  tier: everyday
+  category: app-caches
+  disposition: safe
+
+  summary: "Cached web page files"
+
+  name: "Safari cache"
+  owner_app:
+    name: "Safari"
+    bundle_id: com.apple.Safari
+
+  paths:
+    macos:
+      - "~/Library/Caches/com.apple.Safari/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Web page files Safari keeps so sites you visit load faster."
+    regenerates: true
+    regenerate_cost: "Safari rebuilds this as you browse."
+    consequence: "The next page you visit loads a little slower the first time. Nothing else changes."
+
+  preconditions:
+    - owner_app_not_running
+    - path_not_symlink
+
+  test_fixture: fixtures/app.safari-cache/
+
+- id: app.chrome-cache
+  version: 1
+  tier: everyday
+  category: app-caches
+  disposition: safe
+
+  summary: "Cached web page files"
+
+  name: "Chrome cache"
+  owner_app:
+    name: "Google Chrome"
+    bundle_id: com.google.Chrome
+
+  paths:
+    macos:
+      - "~/Library/Caches/Google/Chrome/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Web page files Chrome keeps so sites you visit load faster."
+    regenerates: true
+    regenerate_cost: "Chrome rebuilds this as you browse."
+    consequence: "The next page you visit loads a little slower the first time. Nothing else changes."
+
+  preconditions:
+    - owner_app_not_running
+    - path_not_symlink
+
+  test_fixture: fixtures/app.chrome-cache/
+
+- id: app.firefox-cache
+  version: 1
+  tier: everyday
+  category: app-caches
+  disposition: safe
+
+  summary: "Cached web page files"
+
+  name: "Firefox cache"
+  owner_app:
+    name: "Firefox"
+    bundle_id: org.mozilla.firefox
+
+  paths:
+    macos:
+      - "~/Library/Caches/Firefox/Profiles/*/cache2/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Web page files Firefox keeps so sites you visit load faster."
+    regenerates: true
+    regenerate_cost: "Firefox rebuilds this as you browse."
+    consequence: "The next page you visit loads a little slower the first time. Nothing else changes."
+
+  preconditions:
+    - owner_app_not_running
+    - path_not_symlink
+
+  test_fixture: fixtures/app.firefox-cache/
+
+- id: app.slack-cache
+  version: 1
+  tier: everyday
+  category: app-caches
+  disposition: safe
+
+  summary: "Cached messages, images"
+
+  name: "Slack cache"
+  owner_app:
+    name: "Slack"
+    bundle_id: com.tinyspeck.slackmacgap
+
+  paths:
+    macos:
+      - "~/Library/Application Support/Slack/Cache/**"
+      - "~/Library/Application Support/Slack/Service Worker/CacheStorage/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Message and image files Slack keeps locally so channels open faster."
+    regenerates: true
+    regenerate_cost: "Slack redownloads what it needs as you open channels again."
+    consequence: "Slack loads a little slower the next time you open it. Nothing else changes."
+
+  preconditions:
+    - owner_app_not_running
+    - path_not_symlink
+
+  test_fixture: fixtures/app.slack-cache/
+
+- id: app.spotify-cache
+  version: 1
+  tier: everyday
+  category: app-caches
+  disposition: safe
+
+  summary: "Cached streamed audio files"
+
+  name: "Spotify cache"
+  owner_app:
+    name: "Spotify"
+    bundle_id: com.spotify.client
+
+  paths:
+    macos:
+      - "~/Library/Application Support/Spotify/PersistentCache/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Streamed audio Spotify keeps locally so songs you play often don't have to be streamed again."
+    regenerates: true
+    regenerate_cost: "Spotify streams the song again the next time you play it."
+    consequence: "Songs you replay use a little more of your internet connection until Spotify caches them again."
+
+  preconditions:
+    - owner_app_not_running
+    - path_not_symlink
+
+  test_fixture: fixtures/app.spotify-cache/
+
+- id: app.discord-cache
+  version: 1
+  tier: everyday
+  category: app-caches
+  disposition: safe
+
+  summary: "Cached messages, images"
+
+  name: "Discord cache"
+  owner_app:
+    name: "Discord"
+    bundle_id: com.hnc.Discord
+
+  paths:
+    macos:
+      - "~/Library/Application Support/discord/Cache/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Message and image files Discord keeps locally so servers open faster."
+    regenerates: true
+    regenerate_cost: "Discord redownloads what it needs as you open servers again."
+    consequence: "Discord loads a little slower the next time you open it. Nothing else changes."
+
+  preconditions:
+    - owner_app_not_running
+    - path_not_symlink
+
+  test_fixture: fixtures/app.discord-cache/
+
+- id: app.saved-application-state
+  version: 1
+  tier: everyday
+  category: app-caches
+  disposition: safe
+
+  summary: "Window positions and sizes"
+
+  name: "Saved window states"
+
+  paths:
+    macos:
+      - "~/Library/Saved Application State/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Records macOS keeps of where each app's windows were, so it can put them back after you reopen the app."
+    regenerates: true
+    regenerate_cost: "macOS creates a new record the next time you use the app."
+    consequence: "The next time you open one of these apps, its windows may open in a different place or size than you left them."
+
+  preconditions:
+    - path_not_symlink
+
+  test_fixture: fixtures/app.saved-application-state/
+
+- id: app.zoom-cache
+  version: 1
+  tier: everyday
+  category: app-caches
+  disposition: safe
+
+  summary: "Cached images, web content"
+
+  name: "Zoom cache"
+  owner_app:
+    name: "Zoom"
+    bundle_id: us.zoom.xos
+
+  paths:
+    macos:
+      - "~/Library/Caches/us.zoom.xos/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Images and web page files Zoom keeps locally so its windows and panels load faster."
+    regenerates: true
+    regenerate_cost: "Zoom downloads what it needs again the next time you open it."
+    consequence: "Zoom loads a little slower the next time you open it. Your meeting history, chats and recordings are stored elsewhere and are not touched."
+
+  preconditions:
+    - owner_app_not_running
+    - path_not_symlink
+
+  test_fixture: fixtures/app.zoom-cache/

@@ -1,0 +1,13 @@
+matches:
+  - "Library/Containers/com.docker.docker/Data/log"
+  - "Library/Containers/com.docker.docker/Data/log/vm.log"
+does_not_match:
+  - path: "Library"
+  - path: "Library/Containers"
+  - path: "Library/Containers/com.docker.docker"
+  - path: "Library/Containers/com.docker.docker/Data"
+  - path: "Library/Containers/com.docker.docker/Data/vms"
+  - path: "Library/Containers/com.docker.docker/Data/vms/0"
+  - path: "Library/Containers/com.docker.docker/Data/vms/0/data"
+  - path: "Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw"
+    claimed_by: docker.desktop-vm-disk

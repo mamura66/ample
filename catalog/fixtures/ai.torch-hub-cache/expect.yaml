@@ -1,0 +1,14 @@
+matches:
+  - ".cache/torch/hub"
+  - ".cache/torch/hub/checkpoints"
+  - ".cache/torch/hub/checkpoints/resnet18-f37072fd.pth"
+does_not_match:
+  - path: ".cache"
+  - path: ".cache/torch"
+  - path: ".cache/huggingface"
+  - path: ".cache/huggingface/hub"
+    claimed_by: ai.huggingface-hub-cache
+  - path: ".cache/huggingface/hub/models--org--model"
+    claimed_by: ai.huggingface-hub-cache
+  - path: ".cache/huggingface/hub/models--org--model/config.json"
+    claimed_by: ai.huggingface-hub-cache

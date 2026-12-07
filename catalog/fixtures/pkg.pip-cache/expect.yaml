@@ -1,0 +1,15 @@
+matches:
+  - "Library/Caches/pip"
+  - "Library/Caches/pip/wheels"
+  - "Library/Caches/pip/wheels/dummy.whl"
+does_not_match:
+  - path: "Library"
+  - path: "Library/Caches"
+  - path: "Library/Caches/Yarn"
+    claimed_by: pkg.yarn-cache
+  - path: "Library/Caches/Yarn/v6"
+    claimed_by: pkg.yarn-cache
+  - path: "Library/Caches/Yarn/v6/dummy-package"
+    claimed_by: pkg.yarn-cache
+  - path: "Library/Caches/Yarn/v6/dummy-package/package.json"
+    claimed_by: pkg.yarn-cache

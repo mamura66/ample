@@ -1,0 +1,15 @@
+[package]
+name = "ac-cli"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[[bin]]
+name = "ample"
+path = "src/main.rs"
+
+[dependencies]
+ac-core = { path = "../ac-core" }
+libc = "=0.2.189"
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.151"

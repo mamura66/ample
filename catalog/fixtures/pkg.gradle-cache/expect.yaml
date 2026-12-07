@@ -1,0 +1,14 @@
+matches:
+  - ".gradle/caches"
+  - ".gradle/caches/modules-2"
+  - ".gradle/caches/modules-2/files-2.1"
+  - ".gradle/caches/modules-2/files-2.1/dummy"
+does_not_match:
+  - path: ".gradle"
+  - path: ".m2"
+  - path: ".m2/repository"
+    claimed_by: pkg.maven-repository
+  - path: ".m2/repository/dummy"
+    claimed_by: pkg.maven-repository
+  - path: ".m2/repository/dummy/dummy.jar"
+    claimed_by: pkg.maven-repository

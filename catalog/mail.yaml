@@ -1,0 +1,20 @@
+- id: mail.data-store
+  version: 1
+  tier: everyday
+  category: mail-attachments
+  disposition: never
+  name: Mail messages
+  owner_app:
+    name: Mail
+    bundle_id: com.apple.mail
+  paths:
+    macos:
+    - ~/Library/Mail
+    windows: []
+    linux: []
+  explain:
+    what: Your actual email messages and their attachments, as stored by Mail.
+    regenerates: false
+    consequence: Never touched. For an account without a server copy, such as some POP accounts, this
+      may be the only copy of a message.
+  test_fixture: fixtures/mail.data-store/

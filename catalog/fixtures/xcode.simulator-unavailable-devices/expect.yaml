@@ -1,0 +1,15 @@
+matches:
+  - "Library/Developer/CoreSimulator/Devices"
+  - "Library/Developer/CoreSimulator/Devices/ABCD-1234"
+  - "Library/Developer/CoreSimulator/Devices/ABCD-1234/device.plist"
+does_not_match:
+  - path: "Library"
+  - path: "Library/Developer"
+  - path: "Library/Developer/CoreSimulator"
+  - path: "Library/Developer/CoreSimulator/Profiles"
+  - path: "Library/Developer/CoreSimulator/Profiles/Runtimes"
+    claimed_by: xcode.simulator-runtimes
+  - path: "Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.4.simruntime"
+    claimed_by: xcode.simulator-runtimes
+  - path: "Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.4.simruntime/Info.plist"
+    claimed_by: xcode.simulator-runtimes

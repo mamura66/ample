@@ -1,0 +1,25 @@
+- id: iphone.mobilesync-backup
+  version: 1
+  tier: everyday
+  category: iphone-backups
+  disposition: ask
+
+  name: "iPhone or iPad backup"
+
+  paths:
+    macos:
+      - "~/Library/Application Support/MobileSync/Backup/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "A local backup of an iPhone or iPad made through Finder."
+    regenerates: true
+    regenerate_cost: "A new backup takes anywhere from several minutes to a few hours, depending on the device."
+    consequence: "You lose this exact backup. If you ever need to restore the device to how it was at this point, you'd need whatever backup you make next instead."
+
+  preconditions:
+    - path_not_symlink
+    - min_age_days: 30
+
+  test_fixture: fixtures/iphone.mobilesync-backup/

@@ -1,0 +1,16 @@
+matches:
+  - "Library/Caches/Yarn"
+  - "Library/Caches/Yarn/v6"
+  - "Library/Caches/Yarn/v6/dummy-package"
+  - "Library/Caches/Yarn/v6/dummy-package/package.json"
+does_not_match:
+  - path: "Library"
+  - path: "Library/Caches"
+  - path: ".npm"
+    claimed_by: pkg.npm-cache
+  - path: ".npm/_cacache"
+    claimed_by: pkg.npm-cache
+  - path: ".npm/_cacache/index-v5"
+    claimed_by: pkg.npm-cache
+  - path: ".npm/_cacache/index-v5/dummy"
+    claimed_by: pkg.npm-cache

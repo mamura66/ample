@@ -1,0 +1,7 @@
+matches:
+  - ".npm"
+  - ".npm/_cacache"
+  - ".npm/_cacache/index-v5"
+  - ".npm/_cacache/index-v5/dummy"
+does_not_match:
+  - path: ".npmrc"

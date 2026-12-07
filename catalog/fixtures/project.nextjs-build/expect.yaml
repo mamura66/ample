@@ -1,0 +1,38 @@
+matches:
+  - "code/old-site/.next"
+  - "code/old-site/.next/BUILD_ID"
+  - "code/old-site/.next/cache"
+  - "code/old-site/.next/cache/webpack"
+  - "code/old-site/.next/cache/webpack/client-production"
+  - "code/old-site/.next/cache/webpack/client-production/0.pack"
+  - "code/old-site/.next/server"
+  - "code/old-site/.next/server/app"
+  - "code/old-site/.next/server/app/page.js"
+does_not_match:
+  - path: "code"
+  - path: "code/old-site"
+  - path: "code/old-site/package.json"
+  - path: "code/old-site/next.config.js"
+  - path: "code/old-site/app"
+  - path: "code/old-site/app/page.tsx"
+  - path: "code/old-site/public"
+  - path: "code/old-site/public/logo.svg"
+  - path: "Documents"
+    claimed_by: protected.documents
+  - path: "Documents/portfolio"
+    claimed_by: protected.documents
+  - path: "Documents/portfolio/.next"
+    claimed_by: protected.documents
+  - path: "Documents/portfolio/.next/BUILD_ID"
+    claimed_by: protected.documents
+  - path: ".claude"
+  - path: ".claude/plugins"
+  - path: ".claude/plugins/x"
+  - path: ".claude/plugins/x/.next"
+  - path: ".claude/plugins/x/.next/BUILD_ID"
+  - path: "tools"
+  - path: "tools/Example.app"
+  - path: "tools/Example.app/Contents"
+  - path: "tools/Example.app/Contents/Resources"
+  - path: "tools/Example.app/Contents/Resources/.next"
+  - path: "tools/Example.app/Contents/Resources/.next/BUILD_ID"

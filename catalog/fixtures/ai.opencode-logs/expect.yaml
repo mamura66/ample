@@ -1,0 +1,11 @@
+matches:
+  - ".local/share/opencode/log"
+  - ".local/share/opencode/log/2026-11-09T101502.log"
+does_not_match:
+  - path: ".local"
+  - path: ".local/share"
+  - path: ".local/share/opencode"
+  - path: ".local/share/opencode/auth.json"
+  - path: ".local/share/opencode/opencode.db"
+    claimed_by: ai.opencode-history
+  - path: ".local/share/opencode/log/heap-48211-1762683302000.heapsnapshot"

@@ -1,0 +1,13 @@
+matches:
+  - ".local/share/opencode/opencode.db"
+  - ".local/share/opencode/opencode.db-wal"
+  - ".local/share/opencode/opencode.db-shm"
+does_not_match:
+  - path: ".local"
+  - path: ".local/share"
+  - path: ".local/share/opencode"
+  - path: ".local/share/opencode/auth.json"
+  - path: ".local/share/opencode/log"
+    claimed_by: ai.opencode-logs
+  - path: ".local/share/opencode/log/2026-11-09T101502.log"
+    claimed_by: ai.opencode-logs

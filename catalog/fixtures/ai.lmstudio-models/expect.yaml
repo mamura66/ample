@@ -1,0 +1,9 @@
+matches:
+  - ".lmstudio/models"
+  - ".lmstudio/models/lmstudio-community"
+  - ".lmstudio/models/lmstudio-community/Qwen3-8B-GGUF"
+  - ".lmstudio/models/lmstudio-community/Qwen3-8B-GGUF/Qwen3-8B-Q4_K_M.gguf"
+does_not_match:
+  - path: ".lmstudio"
+  - path: ".lmstudio/conversations"
+  - path: ".lmstudio/conversations/1762790000000.conversation.json"

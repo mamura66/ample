@@ -1,0 +1,21 @@
+matches:
+  - "Library/Developer/Xcode/DerivedData"
+  - "Library/Developer/Xcode/DerivedData/Fieldwork-cxqmn"
+  - "Library/Developer/Xcode/DerivedData/Fieldwork-cxqmn/Build"
+  - "Library/Developer/Xcode/DerivedData/Fieldwork-cxqmn/Build/Products"
+  - "Library/Developer/Xcode/DerivedData/Fieldwork-cxqmn/Build/Products/Debug"
+  - "Library/Developer/Xcode/DerivedData/Fieldwork-cxqmn/Build/Products/Debug/Fieldwork.app"
+  - "Library/Developer/Xcode/DerivedData/Fieldwork-cxqmn/Build/Products/Debug/Fieldwork.app/Info.plist"
+does_not_match:
+  - path: "Library"
+  - path: "Library/Developer"
+  - path: "Library/Developer/Xcode"
+  - path: "Library/Developer/Xcode/DerivedData/Fieldwork-cxqmn/foo.xcuserstate"
+  - path: "Library/Developer/Xcode/Archives"
+    claimed_by: xcode.archives
+  - path: "Library/Developer/Xcode/Archives/2026-01-01"
+    claimed_by: xcode.archives
+  - path: "Library/Developer/Xcode/Archives/2026-01-01/Fieldwork.xcarchive"
+    claimed_by: xcode.archives
+  - path: "Library/Developer/Xcode/Archives/2026-01-01/Fieldwork.xcarchive/Info.plist"
+    claimed_by: xcode.archives

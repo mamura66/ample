@@ -1,0 +1,1 @@
+https://repo.anaconda.com/pkgs/main/osx-arm64/numpy-2.1.3-py312h94ee1e1_0.conda

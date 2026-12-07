@@ -1,0 +1,83 @@
+- id: protected.documents
+  version: 1
+  tier: everyday
+  category: downloads
+  disposition: never
+
+  name: "Documents"
+
+  paths:
+    macos:
+      - "~/Documents"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Your personal documents folder."
+    regenerates: false
+    consequence: "Never touched."
+
+  test_fixture: fixtures/protected.documents/
+
+- id: protected.desktop
+  version: 1
+  tier: everyday
+  category: downloads
+  disposition: never
+
+  name: "Desktop"
+
+  paths:
+    macos:
+      - "~/Desktop"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Files and folders you keep on your Desktop."
+    regenerates: false
+    consequence: "Never touched. Specific old files here, like screenshots and screen recordings, are handled by their own separate rules — the Desktop folder itself is not."
+
+  test_fixture: fixtures/protected.desktop/
+
+- id: protected.developer-source
+  version: 1
+  tier: developer
+  category: apple-developer
+  disposition: never
+
+  name: "Developer source folder"
+
+  paths:
+    macos:
+      - "~/Developer"
+    windows: []
+    linux: []
+
+  explain:
+    what: "The conventional home for a developer's own projects and source code."
+    regenerates: false
+    consequence: "Never touched, and nothing inside it is either, build output included. Your projects stay exactly as they are."
+
+  test_fixture: fixtures/protected.developer-source/
+
+- id: protected.keychains
+  version: 1
+  tier: everyday
+  category: app-caches
+  disposition: never
+
+  name: "Keychains"
+
+  paths:
+    macos:
+      - "~/Library/Keychains"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Saved passwords, Wi-Fi credentials and certificates, stored securely by macOS."
+    regenerates: false
+    consequence: "Never touched."
+
+  test_fixture: fixtures/protected.keychains/

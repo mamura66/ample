@@ -1,0 +1,18 @@
+matches:
+  - ".codex/sessions"
+  - ".codex/sessions/2026"
+  - ".codex/sessions/2026/11"
+  - ".codex/sessions/2026/11/09"
+  - ".codex/sessions/2026/11/09/rollout-2026-11-09T10-15-02-0b7c2a4e.jsonl"
+  - ".codex/archived_sessions"
+  - ".codex/archived_sessions/rollout-2026-10-02T08-40-11-5d2f1e0c.jsonl"
+  - ".codex/history.jsonl"
+  - ".codex/thread_history_1.sqlite"
+  - ".codex/thread_history_1.sqlite-wal"
+does_not_match:
+  - path: ".codex"
+  - path: ".codex/config.toml"
+  - path: ".codex/log"
+    claimed_by: ai.codex-logs
+  - path: ".codex/log/codex-tui.log"
+    claimed_by: ai.codex-logs

@@ -1,0 +1,11 @@
+matches:
+  - ".bun/install/cache"
+  - ".bun/install/cache/react@18.3.1@@@1"
+  - ".bun/install/cache/react@18.3.1@@@1/package.json"
+does_not_match:
+  - path: ".bun"
+  - path: ".bun/bin"
+  - path: ".bun/bin/bun"
+  - path: ".bun/install"
+  - path: ".bun/install/global"
+  - path: ".bun/install/global/package.json"

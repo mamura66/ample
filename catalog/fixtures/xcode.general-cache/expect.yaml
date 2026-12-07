@@ -1,0 +1,17 @@
+matches:
+  - "Library/Caches/com.apple.dt.Xcode"
+  - "Library/Caches/com.apple.dt.Xcode/IndexCache"
+  - "Library/Caches/com.apple.dt.Xcode/IndexCache/index.db"
+does_not_match:
+  - path: "Library"
+  - path: "Library/Caches"
+  - path: "Library/Caches/org.swift.swiftpm"
+    claimed_by: xcode.swiftpm-cache
+  - path: "Library/Caches/org.swift.swiftpm/repositories"
+    claimed_by: xcode.swiftpm-cache
+  - path: "Library/Caches/org.swift.swiftpm/repositories/checkouts"
+    claimed_by: xcode.swiftpm-cache
+  - path: "Library/Caches/org.swift.swiftpm/repositories/checkouts/example.git"
+    claimed_by: xcode.swiftpm-cache
+  - path: "Library/Caches/org.swift.swiftpm/repositories/checkouts/example.git/HEAD"
+    claimed_by: xcode.swiftpm-cache

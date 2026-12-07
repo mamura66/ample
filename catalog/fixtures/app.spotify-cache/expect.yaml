@@ -1,0 +1,9 @@
+matches:
+  - "Library/Application Support/Spotify/PersistentCache"
+  - "Library/Application Support/Spotify/PersistentCache/Storage"
+  - "Library/Application Support/Spotify/PersistentCache/Storage/dummy"
+does_not_match:
+  - path: "Library"
+  - path: "Library/Application Support"
+  - path: "Library/Application Support/Spotify"
+  - path: "Library/Application Support/Spotify/prefs"

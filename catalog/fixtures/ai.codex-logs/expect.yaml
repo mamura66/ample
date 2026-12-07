@@ -1,0 +1,17 @@
+matches:
+  - ".codex/log"
+  - ".codex/log/codex-tui.log"
+does_not_match:
+  - path: ".codex"
+  - path: ".codex/config.toml"
+  - path: ".codex/auth.json"
+  - path: ".codex/sessions"
+    claimed_by: ai.codex-history
+  - path: ".codex/sessions/2026"
+    claimed_by: ai.codex-history
+  - path: ".codex/sessions/2026/11"
+    claimed_by: ai.codex-history
+  - path: ".codex/sessions/2026/11/09"
+    claimed_by: ai.codex-history
+  - path: ".codex/sessions/2026/11/09/rollout-2026-11-09T10-15-02-0b7c2a4e.jsonl"
+    claimed_by: ai.codex-history

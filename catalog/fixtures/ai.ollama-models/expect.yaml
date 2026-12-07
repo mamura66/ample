@@ -1,0 +1,17 @@
+matches:
+  - ".ollama/models"
+  - ".ollama/models/manifests"
+  - ".ollama/models/manifests/registry.ollama.ai"
+  - ".ollama/models/manifests/registry.ollama.ai/library"
+  - ".ollama/models/manifests/registry.ollama.ai/library/llama3"
+  - ".ollama/models/manifests/registry.ollama.ai/library/llama3/latest"
+does_not_match:
+  - path: ".ollama"
+  - path: ".cache"
+  - path: ".cache/huggingface"
+  - path: ".cache/huggingface/hub"
+    claimed_by: ai.huggingface-hub-cache
+  - path: ".cache/huggingface/hub/models--org--model"
+    claimed_by: ai.huggingface-hub-cache
+  - path: ".cache/huggingface/hub/models--org--model/config.json"
+    claimed_by: ai.huggingface-hub-cache

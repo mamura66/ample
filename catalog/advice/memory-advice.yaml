@@ -1,0 +1,177 @@
+- id: memory.docker-desktop
+  version: 1
+  group_key: docker-desktop
+  display_name: "Docker Desktop"
+  bundle_id: com.docker.docker
+  process_name_stand_in:
+    - "com.docker.backend"
+  why: "Holding its whole memory allowance, running {running_hours} hours"
+  fix: "Open Docker Desktop, Settings, Resources, and lower the memory limit"
+
+- id: memory.gradle-daemons
+  version: 1
+  group_key: gradle-daemons
+  display_name: "Gradle daemons"
+  bundle_id: null
+  process_name_stand_in:
+    - "java"
+  why: "Build daemons still running after {running_hours} hours"
+  fix: "Run: gradle --stop in Terminal"
+
+- id: memory.ollama
+  version: 1
+  group_key: ollama
+  display_name: "Ollama"
+  bundle_id: null
+  process_name_stand_in:
+    - "ollama"
+  why: "A model is still loaded in memory, running {running_hours} hours"
+  fix: "Quit Ollama from the menu bar, or run: ollama stop"
+
+- id: memory.code-helper
+  version: 1
+  group_key: code-helper
+  display_name: "Visual Studio Code"
+  bundle_id: com.microsoft.VSCode
+  process_name_stand_in:
+    - "Code Helper"
+    - "Code Helper (Plugin)"
+    - "Code Helper (Renderer)"
+    - "Code Helper (GPU)"
+  why: "Editor helpers across {process_count} processes, running {running_hours} hours"
+  fix: "Quit Visual Studio Code and open it again"
+
+- id: memory.slack
+  version: 1
+  group_key: slack
+  display_name: "Slack"
+  bundle_id: com.tinyspeck.slackmacgap
+  process_name_stand_in:
+    - "Slack"
+  why: "Running in the background for {running_hours} hours"
+  fix: "Quit Slack when you are not using it"
+
+- id: memory.brave
+  version: 1
+  group_key: brave
+  display_name: "Brave"
+  bundle_id: com.brave.Browser
+  process_name_stand_in:
+    - "Brave Browser"
+    - "Brave Browser Helper"
+    - "Brave Browser Helper (Renderer)"
+    - "Brave Browser Helper (GPU)"
+  why: "One process per tab and extension, {process_count} of them, running {running_hours} hours"
+  fix: "Close tabs you are done with, or quit Brave"
+
+- id: memory.claude-desktop
+  version: 1
+  group_key: claude-desktop
+  display_name: "Claude"
+  bundle_id: com.anthropic.claudefordesktop
+  process_name_stand_in:
+    - "Claude"
+    - "Claude Helper"
+    - "Claude Helper (Renderer)"
+    - "Claude Helper (GPU)"
+  why: "Running in the background for {running_hours} hours"
+  fix: "Quit it when you are not using it"
+
+- id: memory.chatgpt
+  version: 1
+  group_key: chatgpt
+  display_name: "ChatGPT"
+  bundle_id: com.openai.chat
+  process_name_stand_in:
+    - "ChatGPT"
+    - "Codex"
+    - "ChatGPT Helper"
+  why: "Running in the background for {running_hours} hours, across {process_count} processes"
+  fix: "Quit it when you are not using it"
+
+- id: memory.whatsapp
+  version: 1
+  group_key: whatsapp
+  display_name: "WhatsApp"
+  bundle_id: net.whatsapp.WhatsApp
+  process_name_stand_in:
+    - "WhatsApp"
+  why: "Sitting in the background for {running_hours} hours so it can show messages"
+  fix: "Quit it if you read messages on your phone"
+
+- id: memory.webkit-content
+  version: 1
+  group_key: webkit-content
+  display_name: "A web page inside an app"
+  bundle_id: null
+  process_name_stand_in:
+    - "com.apple.WebKit.WebContent"
+    - "com.apple.WebKit.Networking"
+    - "com.apple.WebKit.GPU"
+  why: "Page content for whichever app opened it, {process_count} of these running"
+  fix: "Close the browser tab or app window showing the page"
+
+- id: memory.safari
+  version: 1
+  group_key: safari
+  display_name: "Safari"
+  bundle_id: com.apple.Safari
+  process_name_stand_in:
+    - "Safari"
+  why: "Running for {running_hours} hours with its pages still loaded"
+  fix: "Close tabs you are done with"
+
+- id: memory.spotlight
+  version: 1
+  group_key: spotlight
+  display_name: "Spotlight indexing"
+  bundle_id: null
+  process_name_stand_in:
+    - "mdworker_shared"
+    - "mds_stores"
+    - "mds"
+  why: "macOS indexing your files so search stays fast, {process_count} workers"
+  fix: "Nothing to do. It finishes on its own"
+
+- id: memory.xcode
+  version: 1
+  group_key: xcode
+  display_name: "Xcode"
+  bundle_id: com.apple.dt.Xcode
+  process_name_stand_in:
+    - "Xcode"
+    - "SourceKitService"
+    - "swift-frontend"
+  why: "Open for {running_hours} hours with your project indexed in memory"
+  fix: "Quit Xcode when you stop building"
+
+- id: memory.video-decoder
+  version: 1
+  group_key: video-decoder
+  display_name: "Video playback"
+  bundle_id: null
+  process_name_stand_in:
+    - "VTDecoderXPCService"
+  why: "Decoding video for an app that is playing something"
+  fix: "Stop the video or close that window"
+
+- id: memory.claude-code
+  version: 1
+  group_key: claude-code
+  display_name: "Claude Code"
+  bundle_id: null
+  process_name_stand_in:
+    - "claude"
+  why: "Running in your editor for {running_hours} hours, {process_count} processes"
+  fix: "Close the session when you finish"
+
+- id: memory.amplecapacity
+  version: 2
+  group_key: amplecapacity
+  display_name: "AmpleCapacity Z"
+  bundle_id: com.amplecapacity.z
+  process_name_stand_in:
+    - "AmpleCapacity Z"
+    - "ac-app"
+  why: "This app itself, open for {running_hours} hours. It uses most memory while a scan is running"
+  fix: "Nothing to do. It drops back once a scan finishes"

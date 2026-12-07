@@ -1,0 +1,14 @@
+matches:
+  - "Library/Caches/Google/Chrome"
+  - "Library/Caches/Google/Chrome/Default"
+  - "Library/Caches/Google/Chrome/Default/Cache_Data"
+  - "Library/Caches/Google/Chrome/Default/Cache_Data/dummy"
+does_not_match:
+  - path: "Library"
+  - path: "Library/Caches"
+  - path: "Library/Caches/Google"
+  - path: "Library/Application Support"
+  - path: "Library/Application Support/Google"
+  - path: "Library/Application Support/Google/Chrome"
+  - path: "Library/Application Support/Google/Chrome/Default"
+  - path: "Library/Application Support/Google/Chrome/Default/Bookmarks"

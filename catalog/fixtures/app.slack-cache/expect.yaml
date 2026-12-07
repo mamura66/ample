@@ -1,0 +1,12 @@
+matches:
+  - "Library/Application Support/Slack/Cache"
+  - "Library/Application Support/Slack/Cache/dummy"
+  - "Library/Application Support/Slack/Service Worker/CacheStorage"
+  - "Library/Application Support/Slack/Service Worker/CacheStorage/dummy"
+does_not_match:
+  - path: "Library"
+  - path: "Library/Application Support"
+  - path: "Library/Application Support/Slack"
+  - path: "Library/Application Support/Slack/Service Worker"
+  - path: "Library/Application Support/Slack/storage"
+  - path: "Library/Application Support/Slack/storage/root-state.json"

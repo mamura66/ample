@@ -1,0 +1,7 @@
+matches:
+  - "Downloads/SomeApp-1.2.3.pkg"
+does_not_match:
+  - path: "Downloads"
+    claimed_by: downloads.aged-files
+  - path: "Downloads/report.pdf"
+    claimed_by: downloads.aged-files

@@ -1,0 +1,50 @@
+- id: downloads.aged-files
+  version: 1
+  tier: everyday
+  category: downloads
+  disposition: ask
+
+  name: "Old files in Downloads"
+
+  paths:
+    macos:
+      - "~/Downloads/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "A file in your Downloads folder that hasn't been opened in a long time."
+    regenerates: false
+    consequence: "You'll need to find or download it again yourself if you need it later."
+
+  preconditions:
+    - path_not_symlink
+    - min_age_days: 180
+
+  test_fixture: fixtures/downloads.aged-files/
+
+- id: downloads.partial-downloads
+  version: 1
+  tier: everyday
+  category: downloads
+  disposition: ask
+
+  name: "Abandoned partial downloads"
+
+  paths:
+    macos:
+      - "~/Downloads/*.crdownload"
+      - "~/Downloads/*.download"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Leftovers from a download that never finished, such as one interrupted by closing the browser or losing your connection."
+    regenerates: false
+    consequence: "The partial file can't be completed or opened anyway. You'd need to start the download again."
+
+  preconditions:
+    - path_not_symlink
+    - min_age_days: 7
+
+  test_fixture: fixtures/downloads.partial-downloads/

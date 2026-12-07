@@ -1,0 +1,250 @@
+- id: xcode.deriveddata
+  version: 1
+  tier: developer
+  category: apple-developer
+  disposition: safe
+
+  summary: "Intermediate build files"
+
+  name: "Xcode build files"
+  owner_app:
+    name: "Xcode"
+    bundle_id: com.apple.dt.Xcode
+
+  paths:
+    macos:
+      - "~/Library/Developer/Xcode/DerivedData/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Intermediate files Xcode creates while building your projects."
+    regenerates: true
+    regenerate_cost: "A few minutes on your next build, longer for large projects."
+    consequence: "Your next build is slower. Nothing else changes."
+
+  preconditions:
+    - owner_app_not_running
+    - path_not_symlink
+
+  exclude:
+    - "**/*.xcuserstate"
+
+  test_fixture: fixtures/xcode.deriveddata/
+
+- id: xcode.archives
+  version: 1
+  tier: developer
+  category: apple-developer
+  disposition: ask
+
+  summary: "Built copies of your apps"
+
+  name: "Xcode archives"
+  owner_app:
+    name: "Xcode"
+    bundle_id: com.apple.dt.Xcode
+
+  paths:
+    macos:
+      - "~/Library/Developer/Xcode/Archives/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Built copies of your apps that Xcode keeps so you can submit them to the App Store or look up a crash from an older release."
+    regenerates: false
+    consequence: "You lose the ability to submit this exact build again or decode a crash report from it. You would need to rebuild from the same source commit to replace it."
+
+  preconditions:
+    - owner_app_not_running
+    - path_not_symlink
+
+  test_fixture: fixtures/xcode.archives/
+
+- id: xcode.simulator-runtimes
+  version: 1
+  tier: developer
+  category: apple-developer
+  disposition: ask
+
+  summary: "Simulator system images"
+
+  name: "Simulator runtimes"
+  owner_app:
+    name: "Xcode"
+    bundle_id: com.apple.dt.Xcode
+
+  paths:
+    macos:
+      - "~/Library/Developer/CoreSimulator/Profiles/Runtimes/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "The iOS, watchOS or tvOS system images the Simulator uses to run apps without a physical device."
+    regenerates: true
+    regenerate_cost: "A multi-gigabyte download from Xcode the next time you need that OS version in the Simulator."
+    consequence: "You can't launch a simulator on this OS version until you download the runtime again."
+
+  native_command:
+    macos: "xcrun simctl runtime delete"
+
+  preconditions:
+    - owner_app_not_running
+    - path_not_symlink
+
+  test_fixture: fixtures/xcode.simulator-runtimes/
+
+- id: xcode.simulator-unavailable-devices
+  version: 2
+  tier: developer
+  category: apple-developer
+  disposition: safe
+
+  name: "Unavailable simulator devices"
+  owner_app:
+    name: "Xcode"
+    bundle_id: com.apple.dt.Xcode
+
+  paths:
+    macos:
+      - "~/Library/Developer/CoreSimulator/Devices/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Simulator devices left behind after the iOS, watchOS or tvOS version they need was removed."
+    regenerates: true
+    regenerate_cost: "Xcode creates a fresh simulator device automatically the next time you need one."
+    consequence: "Nothing changes for any simulator you can still open. These specific devices were already unusable."
+
+  preconditions:
+    - owner_app_not_running
+    - path_not_symlink
+
+  test_fixture: fixtures/xcode.simulator-unavailable-devices/
+
+- id: xcode.swiftpm-cache
+  version: 1
+  tier: developer
+  category: apple-developer
+  disposition: safe
+
+  summary: "Downloaded Swift packages"
+
+  name: "Swift package cache"
+  owner_app:
+    name: "Xcode"
+    bundle_id: com.apple.dt.Xcode
+
+  paths:
+    macos:
+      - "~/Library/Caches/org.swift.swiftpm/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Downloaded Swift package dependencies that Xcode keeps so it doesn't fetch them again on every build."
+    regenerates: true
+    regenerate_cost: "Xcode re-fetches your packages the next time it resolves dependencies."
+    consequence: "Your next package resolution takes longer. Nothing else changes."
+
+  preconditions:
+    - owner_app_not_running
+    - path_not_symlink
+
+  test_fixture: fixtures/xcode.swiftpm-cache/
+
+- id: xcode.ios-device-support
+  version: 1
+  tier: developer
+  category: apple-developer
+  disposition: ask
+
+  summary: "Device debugging symbols"
+
+  name: "iOS device support files"
+  owner_app:
+    name: "Xcode"
+    bundle_id: com.apple.dt.Xcode
+
+  paths:
+    macos:
+      - "~/Library/Developer/Xcode/iOS DeviceSupport/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Debugging symbols Xcode downloads for each specific iPhone or iPad and iOS version you've connected to it."
+    regenerates: true
+    regenerate_cost: "Xcode re-downloads the files for that device and iOS version the next time you connect it and debug."
+    consequence: "You can't debug on that exact device and iOS version until Xcode re-downloads its symbols."
+
+  preconditions:
+    - owner_app_not_running
+    - path_not_symlink
+
+  test_fixture: fixtures/xcode.ios-device-support/
+
+- id: xcode.watchos-device-support
+  version: 1
+  tier: developer
+  category: apple-developer
+  disposition: ask
+
+  summary: "Device debugging symbols"
+
+  name: "watchOS device support files"
+  owner_app:
+    name: "Xcode"
+    bundle_id: com.apple.dt.Xcode
+
+  paths:
+    macos:
+      - "~/Library/Developer/Xcode/watchOS DeviceSupport/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Debugging symbols Xcode downloads for each specific Apple Watch and watchOS version you've connected to it."
+    regenerates: true
+    regenerate_cost: "Xcode re-downloads the files for that watch and watchOS version the next time you connect it and debug."
+    consequence: "You can't debug on that exact watch and watchOS version until Xcode re-downloads its symbols."
+
+  preconditions:
+    - owner_app_not_running
+    - path_not_symlink
+
+  test_fixture: fixtures/xcode.watchos-device-support/
+
+- id: xcode.general-cache
+  version: 1
+  tier: developer
+  category: apple-developer
+  disposition: safe
+
+  summary: "General-purpose cache files"
+
+  name: "Xcode general cache"
+  owner_app:
+    name: "Xcode"
+    bundle_id: com.apple.dt.Xcode
+
+  paths:
+    macos:
+      - "~/Library/Caches/com.apple.dt.Xcode/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "General-purpose cache files Xcode keeps for things like code completion."
+    regenerates: true
+    regenerate_cost: "Xcode rebuilds what it needs the next time you open a project."
+    consequence: "Xcode may feel slower to index the first time you reopen a project. Nothing else changes."
+
+  preconditions:
+    - owner_app_not_running
+    - path_not_symlink
+
+  test_fixture: fixtures/xcode.general-cache/

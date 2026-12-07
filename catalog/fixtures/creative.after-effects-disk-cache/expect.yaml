@@ -1,0 +1,24 @@
+matches:
+  - "Library/Caches/Adobe/After Effects"
+  - "Library/Caches/Adobe/After Effects/26.0"
+  - "Library/Caches/Adobe/After Effects/26.0/dummy"
+does_not_match:
+  - path: "Library"
+  - path: "Library/Caches"
+  - path: "Library/Caches/Adobe"
+  - path: "Library/Caches/Adobe/Premiere Pro"
+  - path: "Library/Caches/Adobe/Premiere Pro/26.0"
+  - path: "Library/Caches/Adobe/Premiere Pro/26.0/dummy"
+  - path: "Library/Preferences"
+  - path: "Library/Preferences/Adobe"
+  - path: "Library/Preferences/Adobe/After Effects"
+  - path: "Library/Preferences/Adobe/After Effects/26.0"
+  - path: "Library/Preferences/Adobe/After Effects/26.0/Adobe After Effects 26.0 Prefs.txt"
+  - path: "Documents"
+    claimed_by: protected.documents
+  - path: "Documents/Adobe"
+    claimed_by: protected.documents
+  - path: "Documents/Adobe/After Effects"
+    claimed_by: protected.documents
+  - path: "Documents/Adobe/After Effects/Title sequence.aep"
+    claimed_by: protected.documents

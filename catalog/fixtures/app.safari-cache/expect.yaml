@@ -1,0 +1,9 @@
+matches:
+  - "Library/Caches/com.apple.Safari"
+  - "Library/Caches/com.apple.Safari/fsCachedData"
+  - "Library/Caches/com.apple.Safari/fsCachedData/dummy"
+does_not_match:
+  - path: "Library"
+  - path: "Library/Caches"
+  - path: "Library/Safari"
+  - path: "Library/Safari/Bookmarks.plist"

@@ -1,0 +1,126 @@
+- id: creative.adobe-media-cache
+  version: 1
+  tier: everyday
+  category: photos-videos
+  disposition: ask
+
+  summary: "Adobe video cache files"
+
+  name: "Adobe media cache"
+  owner_app:
+    name: "Adobe Premiere"
+
+  paths:
+    macos:
+      - "~/Library/Application Support/Adobe/Common/Media Cache Files/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Converted audio and waveform files that Adobe Premiere and other Adobe video apps make from your footage so it plays smoothly. Your footage and projects are stored elsewhere and are not touched."
+    regenerates: true
+    regenerate_cost: "Rebuilt when you next open a project."
+    consequence: "The next time you open a project, it plays less smoothly until these files are made again. On a large project that can take a long time."
+
+  preconditions:
+    - path_not_symlink
+    - min_age_days: 30
+
+  test_fixture: fixtures/creative.adobe-media-cache/
+
+- id: creative.after-effects-disk-cache
+  version: 1
+  tier: everyday
+  category: photos-videos
+  disposition: ask
+
+  summary: "Rendered preview frames"
+
+  name: "After Effects disk cache"
+  owner_app:
+    name: "Adobe After Effects"
+    bundle_id: com.adobe.AfterEffects
+
+  paths:
+    macos:
+      - "~/Library/Caches/Adobe/After Effects/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Files After Effects keeps in its cache folder, mostly preview frames it has already rendered, so your compositions play back without rendering them again."
+    regenerates: true
+    regenerate_cost: "Frames render again when you next preview them."
+    consequence: "Previews are slower until After Effects renders those frames again. Your projects and footage are not touched."
+
+  preconditions:
+    - owner_app_not_running
+    - path_not_symlink
+
+  test_fixture: fixtures/creative.after-effects-disk-cache/
+
+- id: creative.davinci-cacheclip
+  version: 2
+  tier: everyday
+  category: photos-videos
+  disposition: ask
+
+  summary: "Resolve render cache"
+
+  name: "DaVinci Resolve render cache"
+  owner_app:
+    name: "DaVinci Resolve"
+    bundle_id: com.blackmagic-design.DaVinciResolve
+
+  paths:
+    macos:
+      - "~/Movies/CacheClip/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "Clips and effects DaVinci Resolve has rendered ahead of time so your timeline plays smoothly. Your footage, projects and gallery stills are stored elsewhere and are not touched."
+    regenerates: true
+    regenerate_cost: "Resolve renders these again as you play."
+    consequence: "Playback is less smooth until Resolve renders the cache again, which takes time on a long or heavy timeline."
+
+  preconditions:
+    - owner_app_not_running
+    - path_not_symlink
+    - min_age_days: 7
+
+  test_fixture: fixtures/creative.davinci-cacheclip/
+
+- id: creative.lightroom-previews
+  version: 1
+  tier: everyday
+  category: photos-videos
+  disposition: ask
+
+  summary: "Lightroom photo previews"
+
+  name: "Lightroom Classic previews"
+  owner_app:
+    name: "Lightroom Classic"
+    bundle_id: com.adobe.LightroomClassicCC7
+
+  paths:
+    macos:
+      - "~/Pictures/Lightroom/* Previews.lrdata/**"
+    windows: []
+    linux: []
+
+  explain:
+    what: "The preview images Lightroom Classic makes of your photos so the Library shows them quickly. Your photos, your edits and your Smart Previews are not included."
+    regenerates: true
+    regenerate_cost: "Rebuilt from your photos as you open each folder."
+    consequence: "Each folder and collection is slow the first time you open it, while Lightroom builds its previews again. For a large catalog this can take hours in total. Photos on a drive that is not connected show no preview until you connect it. If an original is gone, its preview cannot be made again."
+
+  preconditions:
+    - owner_app_not_running
+    - path_not_symlink
+
+  exclude:
+    - "~/Pictures/Lightroom/* Smart Previews.lrdata/**"
+
+  test_fixture: fixtures/creative.lightroom-previews/

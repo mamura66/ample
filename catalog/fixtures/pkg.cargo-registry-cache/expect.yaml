@@ -1,0 +1,13 @@
+matches:
+  - ".cargo/registry/cache"
+  - ".cargo/registry/cache/index.crates.io-abc"
+  - ".cargo/registry/cache/index.crates.io-abc/serde-1.0.0.crate"
+  - ".cargo/registry/src"
+  - ".cargo/registry/src/index.crates.io-abc"
+  - ".cargo/registry/src/index.crates.io-abc/serde-1.0.0"
+  - ".cargo/registry/src/index.crates.io-abc/serde-1.0.0/src"
+  - ".cargo/registry/src/index.crates.io-abc/serde-1.0.0/src/lib.rs"
+does_not_match:
+  - path: ".cargo"
+  - path: ".cargo/config.toml"
+  - path: ".cargo/registry"
